@@ -3,7 +3,10 @@ name = "cbb-predictor"
 version = "0.0.1"
 description = "Men's college basketball predictor (D-I): Kalshi line collector first; model to follow."
 requires-python = ">=3.11"
-dependencies = ["requests"]
+dependencies = ["requests", "pandas", "numpy", "scipy", "pyarrow"]
+
+[dependency-groups]
+dev = ["pytest"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
