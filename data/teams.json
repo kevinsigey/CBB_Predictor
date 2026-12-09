@@ -1,0 +1,3355 @@
+{
+ "teams": [
+  {
+   "espn_id": "2000",
+   "abbreviation": "ACU",
+   "location": "Abilene Christian",
+   "torvik_name": "Abilene Christian",
+   "kalshi_codes": [
+    "AC"
+   ]
+  },
+  {
+   "espn_id": "2005",
+   "abbreviation": "AF",
+   "location": "Air Force",
+   "torvik_name": "Air Force",
+   "kalshi_codes": [
+    "AFA"
+   ]
+  },
+  {
+   "espn_id": "2006",
+   "abbreviation": "AKR",
+   "location": "Akron",
+   "torvik_name": "Akron",
+   "kalshi_codes": [
+    "AKR"
+   ]
+  },
+  {
+   "espn_id": "333",
+   "abbreviation": "ALA",
+   "location": "Alabama",
+   "torvik_name": "Alabama",
+   "kalshi_codes": [
+    "ALA"
+   ]
+  },
+  {
+   "espn_id": "2010",
+   "abbreviation": "AAMU",
+   "location": "Alabama A&M",
+   "torvik_name": "Alabama A&M",
+   "kalshi_codes": [
+    "AAMU"
+   ]
+  },
+  {
+   "espn_id": "2011",
+   "abbreviation": "ALST",
+   "location": "Alabama State",
+   "torvik_name": "Alabama St.",
+   "kalshi_codes": [
+    "ALST"
+   ]
+  },
+  {
+   "espn_id": "2016",
+   "abbreviation": "ALCN",
+   "location": "Alcorn State",
+   "torvik_name": "Alcorn St.",
+   "kalshi_codes": [
+    "ALCN"
+   ]
+  },
+  {
+   "espn_id": "44",
+   "abbreviation": "AMER",
+   "location": "American University",
+   "torvik_name": "American",
+   "kalshi_codes": [
+    "AMER"
+   ]
+  },
+  {
+   "espn_id": "2026",
+   "abbreviation": "APP",
+   "location": "App State",
+   "torvik_name": "Appalachian St.",
+   "kalshi_codes": [
+    "APP"
+   ]
+  },
+  {
+   "espn_id": "12",
+   "abbreviation": "ARIZ",
+   "location": "Arizona",
+   "torvik_name": "Arizona",
+   "kalshi_codes": [
+    "ARIZ"
+   ]
+  },
+  {
+   "espn_id": "9",
+   "abbreviation": "ASU",
+   "location": "Arizona State",
+   "torvik_name": "Arizona St.",
+   "kalshi_codes": [
+    "ASU"
+   ]
+  },
+  {
+   "espn_id": "8",
+   "abbreviation": "ARK",
+   "location": "Arkansas",
+   "torvik_name": "Arkansas",
+   "kalshi_codes": [
+    "ARK"
+   ]
+  },
+  {
+   "espn_id": "2032",
+   "abbreviation": "ARST",
+   "location": "Arkansas State",
+   "torvik_name": "Arkansas St.",
+   "kalshi_codes": [
+    "ARST"
+   ]
+  },
+  {
+   "espn_id": "2029",
+   "abbreviation": "UAPB",
+   "location": "Arkansas-Pine Bluff",
+   "torvik_name": "Arkansas Pine Bluff",
+   "kalshi_codes": [
+    "ARPB"
+   ]
+  },
+  {
+   "espn_id": "349",
+   "abbreviation": "ARMY",
+   "location": "Army",
+   "torvik_name": "Army",
+   "kalshi_codes": [
+    "ARMY"
+   ]
+  },
+  {
+   "espn_id": "2",
+   "abbreviation": "AUB",
+   "location": "Auburn",
+   "torvik_name": "Auburn",
+   "kalshi_codes": [
+    "AUB"
+   ]
+  },
+  {
+   "espn_id": "2046",
+   "abbreviation": "APSU",
+   "location": "Austin Peay",
+   "torvik_name": "Austin Peay",
+   "kalshi_codes": [
+    "PEAY"
+   ]
+  },
+  {
+   "espn_id": "252",
+   "abbreviation": "BYU",
+   "location": "BYU",
+   "torvik_name": "BYU",
+   "kalshi_codes": [
+    "BYU"
+   ]
+  },
+  {
+   "espn_id": "2050",
+   "abbreviation": "BALL",
+   "location": "Ball State",
+   "torvik_name": "Ball St.",
+   "kalshi_codes": [
+    "BALL"
+   ]
+  },
+  {
+   "espn_id": "239",
+   "abbreviation": "BAY",
+   "location": "Baylor",
+   "torvik_name": "Baylor",
+   "kalshi_codes": [
+    "BAY"
+   ]
+  },
+  {
+   "espn_id": "91",
+   "abbreviation": "BELL",
+   "location": "Bellarmine",
+   "torvik_name": "Bellarmine",
+   "kalshi_codes": [
+    "BELL"
+   ]
+  },
+  {
+   "espn_id": "2057",
+   "abbreviation": "BEL",
+   "location": "Belmont",
+   "torvik_name": "Belmont",
+   "kalshi_codes": [
+    "BEL"
+   ]
+  },
+  {
+   "espn_id": "2065",
+   "abbreviation": "BCU",
+   "location": "Bethune-Cookman",
+   "torvik_name": "Bethune Cookman",
+   "kalshi_codes": [
+    "COOK"
+   ]
+  },
+  {
+   "espn_id": "2066",
+   "abbreviation": "BING",
+   "location": "Binghamton",
+   "torvik_name": "Binghamton",
+   "kalshi_codes": [
+    "BING"
+   ]
+  },
+  {
+   "espn_id": "68",
+   "abbreviation": "BOIS",
+   "location": "Boise State",
+   "torvik_name": "Boise St.",
+   "kalshi_codes": [
+    "BSU"
+   ]
+  },
+  {
+   "espn_id": "103",
+   "abbreviation": "BC",
+   "location": "Boston College",
+   "torvik_name": "Boston College",
+   "kalshi_codes": [
+    "BC"
+   ]
+  },
+  {
+   "espn_id": "104",
+   "abbreviation": "BU",
+   "location": "Boston University",
+   "torvik_name": "Boston University",
+   "kalshi_codes": [
+    "BU"
+   ]
+  },
+  {
+   "espn_id": "189",
+   "abbreviation": "BGSU",
+   "location": "Bowling Green",
+   "torvik_name": "Bowling Green",
+   "kalshi_codes": [
+    "BGSU"
+   ]
+  },
+  {
+   "espn_id": "71",
+   "abbreviation": "BRAD",
+   "location": "Bradley",
+   "torvik_name": "Bradley",
+   "kalshi_codes": [
+    "BRAD"
+   ]
+  },
+  {
+   "espn_id": "225",
+   "abbreviation": "BRWN",
+   "location": "Brown",
+   "torvik_name": "Brown",
+   "kalshi_codes": [
+    "BRWN"
+   ]
+  },
+  {
+   "espn_id": "2803",
+   "abbreviation": "BRY",
+   "location": "Bryant",
+   "torvik_name": "Bryant",
+   "kalshi_codes": [
+    "BRY"
+   ]
+  },
+  {
+   "espn_id": "2083",
+   "abbreviation": "BUCK",
+   "location": "Bucknell",
+   "torvik_name": "Bucknell",
+   "kalshi_codes": [
+    "BUCK"
+   ]
+  },
+  {
+   "espn_id": "2084",
+   "abbreviation": "BUF",
+   "location": "Buffalo",
+   "torvik_name": "Buffalo",
+   "kalshi_codes": [
+    "BUFF"
+   ]
+  },
+  {
+   "espn_id": "2086",
+   "abbreviation": "BTLR",
+   "location": "Butler",
+   "torvik_name": "Butler",
+   "kalshi_codes": [
+    "BUT"
+   ]
+  },
+  {
+   "espn_id": "13",
+   "abbreviation": "CP",
+   "location": "Cal Poly",
+   "torvik_name": "Cal Poly",
+   "kalshi_codes": [
+    "CP"
+   ]
+  },
+  {
+   "espn_id": "2934",
+   "abbreviation": "CSUB",
+   "location": "Cal State Bakersfield",
+   "torvik_name": "Cal St. Bakersfield",
+   "kalshi_codes": [
+    "CSB"
+   ]
+  },
+  {
+   "espn_id": "2239",
+   "abbreviation": "CSUF",
+   "location": "Cal State Fullerton",
+   "torvik_name": "Cal St. Fullerton",
+   "kalshi_codes": [
+    "CSF"
+   ]
+  },
+  {
+   "espn_id": "2463",
+   "abbreviation": "CSUN",
+   "location": "Cal State Northridge",
+   "torvik_name": "Cal St. Northridge",
+   "kalshi_codes": [
+    "CSN"
+   ]
+  },
+  {
+   "espn_id": "25",
+   "abbreviation": "CAL",
+   "location": "California",
+   "torvik_name": "California",
+   "kalshi_codes": [
+    "CAL"
+   ]
+  },
+  {
+   "espn_id": "2856",
+   "abbreviation": "CBU",
+   "location": "California Baptist",
+   "torvik_name": "Cal Baptist",
+   "kalshi_codes": [
+    "CBU"
+   ]
+  },
+  {
+   "espn_id": "2097",
+   "abbreviation": "CAM",
+   "location": "Campbell",
+   "torvik_name": "Campbell",
+   "kalshi_codes": [
+    "CAMP"
+   ]
+  },
+  {
+   "espn_id": "2099",
+   "abbreviation": "CAN",
+   "location": "Canisius",
+   "torvik_name": "Canisius",
+   "kalshi_codes": [
+    "CAN"
+   ]
+  },
+  {
+   "espn_id": "2110",
+   "abbreviation": "CARK",
+   "location": "Central Arkansas",
+   "torvik_name": "Central Arkansas",
+   "kalshi_codes": [
+    "CARK"
+   ]
+  },
+  {
+   "espn_id": "2115",
+   "abbreviation": "CCSU",
+   "location": "Central Connecticut",
+   "torvik_name": "Central Connecticut",
+   "kalshi_codes": [
+    "CCSU"
+   ]
+  },
+  {
+   "espn_id": "2117",
+   "abbreviation": "CMU",
+   "location": "Central Michigan",
+   "torvik_name": "Central Michigan",
+   "kalshi_codes": [
+    "CMU"
+   ]
+  },
+  {
+   "espn_id": "232",
+   "abbreviation": "COFC",
+   "location": "Charleston",
+   "torvik_name": "Charleston",
+   "kalshi_codes": [
+    "COFC"
+   ]
+  },
+  {
+   "espn_id": "2127",
+   "abbreviation": "CHSO",
+   "location": "Charleston Southern",
+   "torvik_name": "Charleston Southern",
+   "kalshi_codes": [
+    "CHSO"
+   ]
+  },
+  {
+   "espn_id": "2429",
+   "abbreviation": "CLT",
+   "location": "Charlotte",
+   "torvik_name": "Charlotte",
+   "kalshi_codes": [
+    "CHAR"
+   ]
+  },
+  {
+   "espn_id": "236",
+   "abbreviation": "UTC",
+   "location": "Chattanooga",
+   "torvik_name": "Chattanooga",
+   "kalshi_codes": [
+    "CHAT"
+   ]
+  },
+  {
+   "espn_id": "2130",
+   "abbreviation": "CHST",
+   "location": "Chicago State",
+   "torvik_name": "Chicago St.",
+   "kalshi_codes": [
+    "CHS"
+   ]
+  },
+  {
+   "espn_id": "2132",
+   "abbreviation": "CIN",
+   "location": "Cincinnati",
+   "torvik_name": "Cincinnati",
+   "kalshi_codes": [
+    "CIN"
+   ]
+  },
+  {
+   "espn_id": "228",
+   "abbreviation": "CLEM",
+   "location": "Clemson",
+   "torvik_name": "Clemson",
+   "kalshi_codes": [
+    "CLEM"
+   ]
+  },
+  {
+   "espn_id": "325",
+   "abbreviation": "CLE",
+   "location": "Cleveland State",
+   "torvik_name": "Cleveland St.",
+   "kalshi_codes": [
+    "CLEV"
+   ]
+  },
+  {
+   "espn_id": "324",
+   "abbreviation": "CCU",
+   "location": "Coastal Carolina",
+   "torvik_name": "Coastal Carolina",
+   "kalshi_codes": [
+    "CCAR"
+   ]
+  },
+  {
+   "espn_id": "2142",
+   "abbreviation": "COLG",
+   "location": "Colgate",
+   "torvik_name": "Colgate",
+   "kalshi_codes": [
+    "COLG"
+   ]
+  },
+  {
+   "espn_id": "38",
+   "abbreviation": "COLO",
+   "location": "Colorado",
+   "torvik_name": "Colorado",
+   "kalshi_codes": [
+    "COLO"
+   ]
+  },
+  {
+   "espn_id": "36",
+   "abbreviation": "CSU",
+   "location": "Colorado State",
+   "torvik_name": "Colorado St.",
+   "kalshi_codes": [
+    "CSU"
+   ]
+  },
+  {
+   "espn_id": "171",
+   "abbreviation": "COLU",
+   "location": "Columbia",
+   "torvik_name": "Columbia",
+   "kalshi_codes": [
+    "CLMB"
+   ]
+  },
+  {
+   "espn_id": "2154",
+   "abbreviation": "COPP",
+   "location": "Coppin State",
+   "torvik_name": "Coppin St.",
+   "kalshi_codes": [
+    "COPP"
+   ]
+  },
+  {
+   "espn_id": "172",
+   "abbreviation": "COR",
+   "location": "Cornell",
+   "torvik_name": "Cornell",
+   "kalshi_codes": [
+    "COR"
+   ]
+  },
+  {
+   "espn_id": "156",
+   "abbreviation": "CREI",
+   "location": "Creighton",
+   "torvik_name": "Creighton",
+   "kalshi_codes": [
+    "CREI"
+   ]
+  },
+  {
+   "espn_id": "159",
+   "abbreviation": "DART",
+   "location": "Dartmouth",
+   "torvik_name": "Dartmouth",
+   "kalshi_codes": [
+    "DART"
+   ]
+  },
+  {
+   "espn_id": "2166",
+   "abbreviation": "DAV",
+   "location": "Davidson",
+   "torvik_name": "Davidson",
+   "kalshi_codes": [
+    "DAV"
+   ]
+  },
+  {
+   "espn_id": "2168",
+   "abbreviation": "DAY",
+   "location": "Dayton",
+   "torvik_name": "Dayton",
+   "kalshi_codes": [
+    "DAY"
+   ]
+  },
+  {
+   "espn_id": "305",
+   "abbreviation": "DEP",
+   "location": "DePaul",
+   "torvik_name": "DePaul",
+   "kalshi_codes": [
+    "DEP"
+   ]
+  },
+  {
+   "espn_id": "48",
+   "abbreviation": "DEL",
+   "location": "Delaware",
+   "torvik_name": "Delaware",
+   "kalshi_codes": [
+    "DEL"
+   ]
+  },
+  {
+   "espn_id": "2169",
+   "abbreviation": "DSU",
+   "location": "Delaware State",
+   "torvik_name": "Delaware St.",
+   "kalshi_codes": [
+    "DSU"
+   ]
+  },
+  {
+   "espn_id": "2172",
+   "abbreviation": "DEN",
+   "location": "Denver",
+   "torvik_name": "Denver",
+   "kalshi_codes": [
+    "DEN"
+   ]
+  },
+  {
+   "espn_id": "2174",
+   "abbreviation": "DETM",
+   "location": "Detroit Mercy",
+   "torvik_name": "Detroit Mercy",
+   "kalshi_codes": [
+    "DET"
+   ]
+  },
+  {
+   "espn_id": "2181",
+   "abbreviation": "DRKE",
+   "location": "Drake",
+   "torvik_name": "Drake",
+   "kalshi_codes": [
+    "DRKE"
+   ]
+  },
+  {
+   "espn_id": "2182",
+   "abbreviation": "DREX",
+   "location": "Drexel",
+   "torvik_name": "Drexel",
+   "kalshi_codes": [
+    "DREX"
+   ]
+  },
+  {
+   "espn_id": "150",
+   "abbreviation": "DUKE",
+   "location": "Duke",
+   "torvik_name": "Duke",
+   "kalshi_codes": [
+    "DUKE"
+   ]
+  },
+  {
+   "espn_id": "2184",
+   "abbreviation": "DUQ",
+   "location": "Duquesne",
+   "torvik_name": "Duquesne",
+   "kalshi_codes": [
+    "DUQ"
+   ]
+  },
+  {
+   "espn_id": "151",
+   "abbreviation": "ECU",
+   "location": "East Carolina",
+   "torvik_name": "East Carolina",
+   "kalshi_codes": [
+    "ECU"
+   ]
+  },
+  {
+   "espn_id": "2193",
+   "abbreviation": "ETSU",
+   "location": "East Tennessee State",
+   "torvik_name": "East Tennessee St.",
+   "kalshi_codes": [
+    "ETSU"
+   ]
+  },
+  {
+   "espn_id": "2837",
+   "abbreviation": "ETAM",
+   "location": "East Texas A&M",
+   "torvik_name": "East Texas A&M",
+   "kalshi_codes": [
+    "ETAM"
+   ]
+  },
+  {
+   "espn_id": "2197",
+   "abbreviation": "EIU",
+   "location": "Eastern Illinois",
+   "torvik_name": "Eastern Illinois",
+   "kalshi_codes": [
+    "EIU"
+   ]
+  },
+  {
+   "espn_id": "2198",
+   "abbreviation": "EKU",
+   "location": "Eastern Kentucky",
+   "torvik_name": "Eastern Kentucky",
+   "kalshi_codes": [
+    "EKY"
+   ]
+  },
+  {
+   "espn_id": "2199",
+   "abbreviation": "EMU",
+   "location": "Eastern Michigan",
+   "torvik_name": "Eastern Michigan",
+   "kalshi_codes": [
+    "EMU"
+   ]
+  },
+  {
+   "espn_id": "331",
+   "abbreviation": "EWU",
+   "location": "Eastern Washington",
+   "torvik_name": "Eastern Washington",
+   "kalshi_codes": [
+    "EWU"
+   ]
+  },
+  {
+   "espn_id": "2210",
+   "abbreviation": "ELON",
+   "location": "Elon",
+   "torvik_name": "Elon",
+   "kalshi_codes": [
+    "ELON"
+   ]
+  },
+  {
+   "espn_id": "339",
+   "abbreviation": "EVAN",
+   "location": "Evansville",
+   "torvik_name": "Evansville",
+   "kalshi_codes": [
+    "EVAN"
+   ]
+  },
+  {
+   "espn_id": "2217",
+   "abbreviation": "FAIR",
+   "location": "Fairfield",
+   "torvik_name": "Fairfield",
+   "kalshi_codes": [
+    "FAIR"
+   ]
+  },
+  {
+   "espn_id": "161",
+   "abbreviation": "FDU",
+   "location": "Fairleigh Dickinson",
+   "torvik_name": "Fairleigh Dickinson",
+   "kalshi_codes": [
+    "FDU"
+   ]
+  },
+  {
+   "espn_id": "57",
+   "abbreviation": "FLA",
+   "location": "Florida",
+   "torvik_name": "Florida",
+   "kalshi_codes": [
+    "FLA"
+   ]
+  },
+  {
+   "espn_id": "50",
+   "abbreviation": "FAMU",
+   "location": "Florida A&M",
+   "torvik_name": "Florida A&M",
+   "kalshi_codes": [
+    "FAMU"
+   ]
+  },
+  {
+   "espn_id": "2226",
+   "abbreviation": "FAU",
+   "location": "Florida Atlantic",
+   "torvik_name": "Florida Atlantic",
+   "kalshi_codes": [
+    "FAU"
+   ]
+  },
+  {
+   "espn_id": "526",
+   "abbreviation": "FGCU",
+   "location": "Florida Gulf Coast",
+   "torvik_name": "Florida Gulf Coast",
+   "kalshi_codes": [
+    "FGCU"
+   ]
+  },
+  {
+   "espn_id": "2229",
+   "abbreviation": "FIU",
+   "location": "Florida International",
+   "torvik_name": "FIU",
+   "kalshi_codes": [
+    "FIU"
+   ]
+  },
+  {
+   "espn_id": "52",
+   "abbreviation": "FSU",
+   "location": "Florida State",
+   "torvik_name": "Florida St.",
+   "kalshi_codes": [
+    "FSU"
+   ]
+  },
+  {
+   "espn_id": "2230",
+   "abbreviation": "FOR",
+   "location": "Fordham",
+   "torvik_name": "Fordham",
+   "kalshi_codes": [
+    "FOR"
+   ]
+  },
+  {
+   "espn_id": "278",
+   "abbreviation": "FRES",
+   "location": "Fresno State",
+   "torvik_name": "Fresno St.",
+   "kalshi_codes": [
+    "FRES"
+   ]
+  },
+  {
+   "espn_id": "231",
+   "abbreviation": "FUR",
+   "location": "Furman",
+   "torvik_name": "Furman",
+   "kalshi_codes": [
+    "FUR"
+   ]
+  },
+  {
+   "espn_id": "2241",
+   "abbreviation": "GWEB",
+   "location": "Gardner-Webb",
+   "torvik_name": "Gardner Webb",
+   "kalshi_codes": [
+    "WEBB"
+   ]
+  },
+  {
+   "espn_id": "2244",
+   "abbreviation": "GMU",
+   "location": "George Mason",
+   "torvik_name": "George Mason",
+   "kalshi_codes": [
+    "GMU"
+   ]
+  },
+  {
+   "espn_id": "45",
+   "abbreviation": "GW",
+   "location": "George Washington",
+   "torvik_name": "George Washington",
+   "kalshi_codes": [
+    "GW"
+   ]
+  },
+  {
+   "espn_id": "46",
+   "abbreviation": "GTWN",
+   "location": "Georgetown",
+   "torvik_name": "Georgetown",
+   "kalshi_codes": [
+    "GTWN"
+   ]
+  },
+  {
+   "espn_id": "61",
+   "abbreviation": "UGA",
+   "location": "Georgia",
+   "torvik_name": "Georgia",
+   "kalshi_codes": [
+    "UGA"
+   ]
+  },
+  {
+   "espn_id": "290",
+   "abbreviation": "GASO",
+   "location": "Georgia Southern",
+   "torvik_name": "Georgia Southern",
+   "kalshi_codes": [
+    "GASO"
+   ]
+  },
+  {
+   "espn_id": "2247",
+   "abbreviation": "GAST",
+   "location": "Georgia State",
+   "torvik_name": "Georgia St.",
+   "kalshi_codes": [
+    "GAST"
+   ]
+  },
+  {
+   "espn_id": "59",
+   "abbreviation": "GT",
+   "location": "Georgia Tech",
+   "torvik_name": "Georgia Tech",
+   "kalshi_codes": [
+    "GT"
+   ]
+  },
+  {
+   "espn_id": "2250",
+   "abbreviation": "GONZ",
+   "location": "Gonzaga",
+   "torvik_name": "Gonzaga",
+   "kalshi_codes": [
+    "GONZ"
+   ]
+  },
+  {
+   "espn_id": "2755",
+   "abbreviation": "GRAM",
+   "location": "Grambling",
+   "torvik_name": "Grambling St.",
+   "kalshi_codes": [
+    "GRAM"
+   ]
+  },
+  {
+   "espn_id": "2253",
+   "abbreviation": "GCU",
+   "location": "Grand Canyon",
+   "torvik_name": "Grand Canyon",
+   "kalshi_codes": [
+    "GC"
+   ]
+  },
+  {
+   "espn_id": "2739",
+   "abbreviation": "GB",
+   "location": "Green Bay",
+   "torvik_name": "Green Bay",
+   "kalshi_codes": [
+    "GB"
+   ]
+  },
+  {
+   "espn_id": "2261",
+   "abbreviation": "HAMP",
+   "location": "Hampton",
+   "torvik_name": "Hampton",
+   "kalshi_codes": [
+    "HAMP"
+   ]
+  },
+  {
+   "espn_id": "108",
+   "abbreviation": "HARV",
+   "location": "Harvard",
+   "torvik_name": "Harvard",
+   "kalshi_codes": [
+    "HARV"
+   ]
+  },
+  {
+   "espn_id": "62",
+   "abbreviation": "HAW",
+   "location": "Hawai'i",
+   "torvik_name": "Hawaii",
+   "kalshi_codes": [
+    "HAW"
+   ]
+  },
+  {
+   "espn_id": "2272",
+   "abbreviation": "HPU",
+   "location": "High Point",
+   "torvik_name": "High Point",
+   "kalshi_codes": [
+    "HP"
+   ]
+  },
+  {
+   "espn_id": "2275",
+   "abbreviation": "HOF",
+   "location": "Hofstra",
+   "torvik_name": "Hofstra",
+   "kalshi_codes": [
+    "HOF"
+   ]
+  },
+  {
+   "espn_id": "107",
+   "abbreviation": "HC",
+   "location": "Holy Cross",
+   "torvik_name": "Holy Cross",
+   "kalshi_codes": [
+    "HC"
+   ]
+  },
+  {
+   "espn_id": "248",
+   "abbreviation": "HOU",
+   "location": "Houston",
+   "torvik_name": "Houston",
+   "kalshi_codes": [
+    "HOU"
+   ]
+  },
+  {
+   "espn_id": "2277",
+   "abbreviation": "HCU",
+   "location": "Houston Christian",
+   "torvik_name": "Houston Christian",
+   "kalshi_codes": [
+    "HCU"
+   ]
+  },
+  {
+   "espn_id": "47",
+   "abbreviation": "HOW",
+   "location": "Howard",
+   "torvik_name": "Howard",
+   "kalshi_codes": [
+    "HOW"
+   ]
+  },
+  {
+   "espn_id": "85",
+   "abbreviation": "IUIN",
+   "location": "IU Indianapolis",
+   "torvik_name": "IU Indy",
+   "kalshi_codes": [
+    "IUIN"
+   ]
+  },
+  {
+   "espn_id": "70",
+   "abbreviation": "IDHO",
+   "location": "Idaho",
+   "torvik_name": "Idaho",
+   "kalshi_codes": [
+    "IDHO"
+   ]
+  },
+  {
+   "espn_id": "304",
+   "abbreviation": "IDST",
+   "location": "Idaho State",
+   "torvik_name": "Idaho St.",
+   "kalshi_codes": [
+    "IDST"
+   ]
+  },
+  {
+   "espn_id": "356",
+   "abbreviation": "ILL",
+   "location": "Illinois",
+   "torvik_name": "Illinois",
+   "kalshi_codes": [
+    "ILL"
+   ]
+  },
+  {
+   "espn_id": "2287",
+   "abbreviation": "ILST",
+   "location": "Illinois State",
+   "torvik_name": "Illinois St.",
+   "kalshi_codes": [
+    "ILST"
+   ]
+  },
+  {
+   "espn_id": "2916",
+   "abbreviation": "UIW",
+   "location": "Incarnate Word",
+   "torvik_name": "Incarnate Word",
+   "kalshi_codes": [
+    "IW"
+   ]
+  },
+  {
+   "espn_id": "84",
+   "abbreviation": "IU",
+   "location": "Indiana",
+   "torvik_name": "Indiana",
+   "kalshi_codes": [
+    "IND"
+   ]
+  },
+  {
+   "espn_id": "282",
+   "abbreviation": "INST",
+   "location": "Indiana State",
+   "torvik_name": "Indiana St.",
+   "kalshi_codes": [
+    "INST"
+   ]
+  },
+  {
+   "espn_id": "314",
+   "abbreviation": "IONA",
+   "location": "Iona",
+   "torvik_name": "Iona",
+   "kalshi_codes": [
+    "IONA"
+   ]
+  },
+  {
+   "espn_id": "2294",
+   "abbreviation": "IOWA",
+   "location": "Iowa",
+   "torvik_name": "Iowa",
+   "kalshi_codes": [
+    "IOWA"
+   ]
+  },
+  {
+   "espn_id": "66",
+   "abbreviation": "ISU",
+   "location": "Iowa State",
+   "torvik_name": "Iowa St.",
+   "kalshi_codes": [
+    "ISU"
+   ]
+  },
+  {
+   "espn_id": "2296",
+   "abbreviation": "JKST",
+   "location": "Jackson State",
+   "torvik_name": "Jackson St.",
+   "kalshi_codes": [
+    "JKST"
+   ]
+  },
+  {
+   "espn_id": "294",
+   "abbreviation": "JAX",
+   "location": "Jacksonville",
+   "torvik_name": "Jacksonville",
+   "kalshi_codes": [
+    "JAC"
+   ]
+  },
+  {
+   "espn_id": "55",
+   "abbreviation": "JXST",
+   "location": "Jacksonville State",
+   "torvik_name": "Jacksonville St.",
+   "kalshi_codes": [
+    "JVST"
+   ]
+  },
+  {
+   "espn_id": "256",
+   "abbreviation": "JMU",
+   "location": "James Madison",
+   "torvik_name": "James Madison",
+   "kalshi_codes": [
+    "JMU"
+   ]
+  },
+  {
+   "espn_id": "2305",
+   "abbreviation": "KU",
+   "location": "Kansas",
+   "torvik_name": "Kansas",
+   "kalshi_codes": [
+    "KU"
+   ]
+  },
+  {
+   "espn_id": "140",
+   "abbreviation": "KC",
+   "location": "Kansas City",
+   "torvik_name": "UMKC",
+   "kalshi_codes": [
+    "UMKC"
+   ]
+  },
+  {
+   "espn_id": "2306",
+   "abbreviation": "KSU",
+   "location": "Kansas State",
+   "torvik_name": "Kansas St.",
+   "kalshi_codes": [
+    "KSU"
+   ]
+  },
+  {
+   "espn_id": "338",
+   "abbreviation": "KENN",
+   "location": "Kennesaw State",
+   "torvik_name": "Kennesaw St.",
+   "kalshi_codes": [
+    "KENN"
+   ]
+  },
+  {
+   "espn_id": "2309",
+   "abbreviation": "KENT",
+   "location": "Kent State",
+   "torvik_name": "Kent St.",
+   "kalshi_codes": [
+    "KENT"
+   ]
+  },
+  {
+   "espn_id": "96",
+   "abbreviation": "UK",
+   "location": "Kentucky",
+   "torvik_name": "Kentucky",
+   "kalshi_codes": [
+    "UK"
+   ]
+  },
+  {
+   "espn_id": "99",
+   "abbreviation": "LSU",
+   "location": "LSU",
+   "torvik_name": "LSU",
+   "kalshi_codes": [
+    "LSU"
+   ]
+  },
+  {
+   "espn_id": "2443",
+   "abbreviation": "NOLA",
+   "location": "LSU New Orleans",
+   "torvik_name": "New Orleans",
+   "kalshi_codes": [
+    "UNO"
+   ]
+  },
+  {
+   "espn_id": "2325",
+   "abbreviation": "LAS",
+   "location": "La Salle",
+   "torvik_name": "La Salle",
+   "kalshi_codes": [
+    "LAS"
+   ]
+  },
+  {
+   "espn_id": "322",
+   "abbreviation": "LAF",
+   "location": "Lafayette",
+   "torvik_name": "Lafayette",
+   "kalshi_codes": [
+    "LAF"
+   ]
+  },
+  {
+   "espn_id": "2320",
+   "abbreviation": "LAM",
+   "location": "Lamar",
+   "torvik_name": "Lamar",
+   "kalshi_codes": [
+    "LAM"
+   ]
+  },
+  {
+   "espn_id": "2330",
+   "abbreviation": "LEM",
+   "location": "Le Moyne",
+   "torvik_name": "Le Moyne",
+   "kalshi_codes": [
+    "LMC"
+   ]
+  },
+  {
+   "espn_id": "2329",
+   "abbreviation": "LEH",
+   "location": "Lehigh",
+   "torvik_name": "Lehigh",
+   "kalshi_codes": [
+    "LEH"
+   ]
+  },
+  {
+   "espn_id": "2335",
+   "abbreviation": "LIB",
+   "location": "Liberty",
+   "torvik_name": "Liberty",
+   "kalshi_codes": [
+    "LIB"
+   ]
+  },
+  {
+   "espn_id": "2815",
+   "abbreviation": "LIN",
+   "location": "Lindenwood",
+   "torvik_name": "Lindenwood",
+   "kalshi_codes": [
+    "LINW"
+   ]
+  },
+  {
+   "espn_id": "288",
+   "abbreviation": "LIP",
+   "location": "Lipscomb",
+   "torvik_name": "Lipscomb",
+   "kalshi_codes": [
+    "LIP"
+   ]
+  },
+  {
+   "espn_id": "2031",
+   "abbreviation": "LR",
+   "location": "Little Rock",
+   "torvik_name": "Little Rock",
+   "kalshi_codes": [
+    "UALR"
+   ]
+  },
+  {
+   "espn_id": "299",
+   "abbreviation": "LBSU",
+   "location": "Long Beach State",
+   "torvik_name": "Long Beach St.",
+   "kalshi_codes": [
+    "LBSU"
+   ]
+  },
+  {
+   "espn_id": "112358",
+   "abbreviation": "LIU",
+   "location": "Long Island University",
+   "torvik_name": "LIU",
+   "kalshi_codes": [
+    "LIU"
+   ]
+  },
+  {
+   "espn_id": "2344",
+   "abbreviation": "LONG",
+   "location": "Longwood",
+   "torvik_name": "Longwood",
+   "kalshi_codes": [
+    "LONG"
+   ]
+  },
+  {
+   "espn_id": "309",
+   "abbreviation": "UL",
+   "location": "Louisiana",
+   "torvik_name": "Louisiana",
+   "kalshi_codes": [
+    "ULL"
+   ]
+  },
+  {
+   "espn_id": "2348",
+   "abbreviation": "LT",
+   "location": "Louisiana Tech",
+   "torvik_name": "Louisiana Tech",
+   "kalshi_codes": [
+    "LT"
+   ]
+  },
+  {
+   "espn_id": "97",
+   "abbreviation": "LOU",
+   "location": "Louisville",
+   "torvik_name": "Louisville",
+   "kalshi_codes": [
+    "LOU"
+   ]
+  },
+  {
+   "espn_id": "2350",
+   "abbreviation": "LUC",
+   "location": "Loyola Chicago",
+   "torvik_name": "Loyola Chicago",
+   "kalshi_codes": [
+    "LCHI"
+   ]
+  },
+  {
+   "espn_id": "2352",
+   "abbreviation": "L-MD",
+   "location": "Loyola Maryland",
+   "torvik_name": "Loyola MD",
+   "kalshi_codes": [
+    "LMD"
+   ]
+  },
+  {
+   "espn_id": "2351",
+   "abbreviation": "LMU",
+   "location": "Loyola Marymount",
+   "torvik_name": "Loyola Marymount",
+   "kalshi_codes": [
+    "LMU"
+   ]
+  },
+  {
+   "espn_id": "311",
+   "abbreviation": "ME",
+   "location": "Maine",
+   "torvik_name": "Maine",
+   "kalshi_codes": [
+    "ME"
+   ]
+  },
+  {
+   "espn_id": "2363",
+   "abbreviation": "MAN",
+   "location": "Manhattan",
+   "torvik_name": "Manhattan",
+   "kalshi_codes": [
+    "MAN"
+   ]
+  },
+  {
+   "espn_id": "2368",
+   "abbreviation": "MRST",
+   "location": "Marist",
+   "torvik_name": "Marist",
+   "kalshi_codes": [
+    "MRST"
+   ]
+  },
+  {
+   "espn_id": "269",
+   "abbreviation": "MARQ",
+   "location": "Marquette",
+   "torvik_name": "Marquette",
+   "kalshi_codes": [
+    "MARQ"
+   ]
+  },
+  {
+   "espn_id": "276",
+   "abbreviation": "MRSH",
+   "location": "Marshall",
+   "torvik_name": "Marshall",
+   "kalshi_codes": [
+    "MRSH"
+   ]
+  },
+  {
+   "espn_id": "120",
+   "abbreviation": "MD",
+   "location": "Maryland",
+   "torvik_name": "Maryland",
+   "kalshi_codes": [
+    "MD"
+   ]
+  },
+  {
+   "espn_id": "2379",
+   "abbreviation": "UMES",
+   "location": "Maryland Eastern Shore",
+   "torvik_name": "Maryland Eastern Shore",
+   "kalshi_codes": [
+    "UMES"
+   ]
+  },
+  {
+   "espn_id": "113",
+   "abbreviation": "MASS",
+   "location": "Massachusetts",
+   "torvik_name": "Massachusetts",
+   "kalshi_codes": [
+    "MASS"
+   ]
+  },
+  {
+   "espn_id": "2377",
+   "abbreviation": "MCN",
+   "location": "McNeese",
+   "torvik_name": "McNeese St.",
+   "kalshi_codes": [
+    "MCNS"
+   ]
+  },
+  {
+   "espn_id": "235",
+   "abbreviation": "MEM",
+   "location": "Memphis",
+   "torvik_name": "Memphis",
+   "kalshi_codes": [
+    "MEM"
+   ]
+  },
+  {
+   "espn_id": "2382",
+   "abbreviation": "MER",
+   "location": "Mercer",
+   "torvik_name": "Mercer",
+   "kalshi_codes": [
+    "MER"
+   ]
+  },
+  {
+   "espn_id": "2385",
+   "abbreviation": "MERC",
+   "location": "Mercyhurst",
+   "torvik_name": "Mercyhurst",
+   "kalshi_codes": [
+    "MHU"
+   ]
+  },
+  {
+   "espn_id": "2771",
+   "abbreviation": "MRMK",
+   "location": "Merrimack",
+   "torvik_name": "Merrimack",
+   "kalshi_codes": [
+    "MRMK"
+   ]
+  },
+  {
+   "espn_id": "2390",
+   "abbreviation": "MIA",
+   "location": "Miami",
+   "torvik_name": "Miami FL",
+   "kalshi_codes": [
+    "MIA"
+   ]
+  },
+  {
+   "espn_id": "193",
+   "abbreviation": "M-OH",
+   "location": "Miami (OH)",
+   "torvik_name": "Miami OH",
+   "kalshi_codes": [
+    "MOH"
+   ]
+  },
+  {
+   "espn_id": "130",
+   "abbreviation": "MICH",
+   "location": "Michigan",
+   "torvik_name": "Michigan",
+   "kalshi_codes": [
+    "MICH"
+   ]
+  },
+  {
+   "espn_id": "127",
+   "abbreviation": "MSU",
+   "location": "Michigan State",
+   "torvik_name": "Michigan St.",
+   "kalshi_codes": [
+    "MSU"
+   ]
+  },
+  {
+   "espn_id": "2393",
+   "abbreviation": "MTSU",
+   "location": "Middle Tennessee",
+   "torvik_name": "Middle Tennessee",
+   "kalshi_codes": [
+    "MTU"
+   ]
+  },
+  {
+   "espn_id": "270",
+   "abbreviation": "MILW",
+   "location": "Milwaukee",
+   "torvik_name": "Milwaukee",
+   "kalshi_codes": [
+    "MILW"
+   ]
+  },
+  {
+   "espn_id": "135",
+   "abbreviation": "MINN",
+   "location": "Minnesota",
+   "torvik_name": "Minnesota",
+   "kalshi_codes": [
+    "MINN"
+   ]
+  },
+  {
+   "espn_id": "344",
+   "abbreviation": "MSST",
+   "location": "Mississippi State",
+   "torvik_name": "Mississippi St.",
+   "kalshi_codes": [
+    "MSST"
+   ]
+  },
+  {
+   "espn_id": "2400",
+   "abbreviation": "MVSU",
+   "location": "Mississippi Valley State",
+   "torvik_name": "Mississippi Valley St.",
+   "kalshi_codes": [
+    "MVSU"
+   ]
+  },
+  {
+   "espn_id": "142",
+   "abbreviation": "MIZ",
+   "location": "Missouri",
+   "torvik_name": "Missouri",
+   "kalshi_codes": [
+    "MIZZ"
+   ]
+  },
+  {
+   "espn_id": "2623",
+   "abbreviation": "MOST",
+   "location": "Missouri State",
+   "torvik_name": "Missouri St.",
+   "kalshi_codes": [
+    "MOSU"
+   ]
+  },
+  {
+   "espn_id": "2405",
+   "abbreviation": "MONM",
+   "location": "Monmouth",
+   "torvik_name": "Monmouth",
+   "kalshi_codes": [
+    "MONM"
+   ]
+  },
+  {
+   "espn_id": "149",
+   "abbreviation": "MONT",
+   "location": "Montana",
+   "torvik_name": "Montana",
+   "kalshi_codes": [
+    "MONT"
+   ]
+  },
+  {
+   "espn_id": "147",
+   "abbreviation": "MTST",
+   "location": "Montana State",
+   "torvik_name": "Montana St.",
+   "kalshi_codes": [
+    "MTST"
+   ]
+  },
+  {
+   "espn_id": "2413",
+   "abbreviation": "MORE",
+   "location": "Morehead State",
+   "torvik_name": "Morehead St.",
+   "kalshi_codes": [
+    "MORE"
+   ]
+  },
+  {
+   "espn_id": "2415",
+   "abbreviation": "MORG",
+   "location": "Morgan State",
+   "torvik_name": "Morgan St.",
+   "kalshi_codes": [
+    "MORG"
+   ]
+  },
+  {
+   "espn_id": "116",
+   "abbreviation": "MSM",
+   "location": "Mount St. Mary's",
+   "torvik_name": "Mount St. Mary's",
+   "kalshi_codes": [
+    "MSM"
+   ]
+  },
+  {
+   "espn_id": "93",
+   "abbreviation": "MUR",
+   "location": "Murray State",
+   "torvik_name": "Murray St.",
+   "kalshi_codes": [
+    "MURR"
+   ]
+  },
+  {
+   "espn_id": "152",
+   "abbreviation": "NCSU",
+   "location": "NC State",
+   "torvik_name": "N.C. State",
+   "kalshi_codes": [
+    "NCST"
+   ]
+  },
+  {
+   "espn_id": "2885",
+   "abbreviation": "NJIT",
+   "location": "NJIT",
+   "torvik_name": "NJIT",
+   "kalshi_codes": [
+    "NJIT"
+   ]
+  },
+  {
+   "espn_id": "2426",
+   "abbreviation": "NAVY",
+   "location": "Navy",
+   "torvik_name": "Navy",
+   "kalshi_codes": [
+    "NAVY"
+   ]
+  },
+  {
+   "espn_id": "158",
+   "abbreviation": "NEB",
+   "location": "Nebraska",
+   "torvik_name": "Nebraska",
+   "kalshi_codes": [
+    "NEB"
+   ]
+  },
+  {
+   "espn_id": "2440",
+   "abbreviation": "NEV",
+   "location": "Nevada",
+   "torvik_name": "Nevada",
+   "kalshi_codes": [
+    "NEV"
+   ]
+  },
+  {
+   "espn_id": "160",
+   "abbreviation": "UNH",
+   "location": "New Hampshire",
+   "torvik_name": "New Hampshire",
+   "kalshi_codes": [
+    "UNH"
+   ]
+  },
+  {
+   "espn_id": "2441",
+   "abbreviation": "NHVN",
+   "location": "New Haven",
+   "torvik_name": "New Haven",
+   "kalshi_codes": [
+    "NHC"
+   ]
+  },
+  {
+   "espn_id": "167",
+   "abbreviation": "UNM",
+   "location": "New Mexico",
+   "torvik_name": "New Mexico",
+   "kalshi_codes": [
+    "UNM"
+   ]
+  },
+  {
+   "espn_id": "166",
+   "abbreviation": "NMSU",
+   "location": "New Mexico State",
+   "torvik_name": "New Mexico St.",
+   "kalshi_codes": [
+    "NMSU"
+   ]
+  },
+  {
+   "espn_id": "315",
+   "abbreviation": "NIA",
+   "location": "Niagara",
+   "torvik_name": "Niagara",
+   "kalshi_codes": [
+    "NIAG"
+   ]
+  },
+  {
+   "espn_id": "2447",
+   "abbreviation": "NICH",
+   "location": "Nicholls",
+   "torvik_name": "Nicholls St.",
+   "kalshi_codes": [
+    "NICH"
+   ]
+  },
+  {
+   "espn_id": "2450",
+   "abbreviation": "NORF",
+   "location": "Norfolk State",
+   "torvik_name": "Norfolk St.",
+   "kalshi_codes": [
+    "NORF"
+   ]
+  },
+  {
+   "espn_id": "2453",
+   "abbreviation": "UNA",
+   "location": "North Alabama",
+   "torvik_name": "North Alabama",
+   "kalshi_codes": [
+    "UNA"
+   ]
+  },
+  {
+   "espn_id": "153",
+   "abbreviation": "UNC",
+   "location": "North Carolina",
+   "torvik_name": "North Carolina",
+   "kalshi_codes": [
+    "UNC"
+   ]
+  },
+  {
+   "espn_id": "2448",
+   "abbreviation": "NCAT",
+   "location": "North Carolina A&T",
+   "torvik_name": "North Carolina A&T",
+   "kalshi_codes": [
+    "NCAT"
+   ]
+  },
+  {
+   "espn_id": "2428",
+   "abbreviation": "NCCU",
+   "location": "North Carolina Central",
+   "torvik_name": "North Carolina Central",
+   "kalshi_codes": [
+    "NCCU"
+   ]
+  },
+  {
+   "espn_id": "155",
+   "abbreviation": "UND",
+   "location": "North Dakota",
+   "torvik_name": "North Dakota",
+   "kalshi_codes": [
+    "UND"
+   ]
+  },
+  {
+   "espn_id": "2449",
+   "abbreviation": "NDSU",
+   "location": "North Dakota State",
+   "torvik_name": "North Dakota St.",
+   "kalshi_codes": [
+    "NDSU"
+   ]
+  },
+  {
+   "espn_id": "2454",
+   "abbreviation": "UNF",
+   "location": "North Florida",
+   "torvik_name": "North Florida",
+   "kalshi_codes": [
+    "UNF"
+   ]
+  },
+  {
+   "espn_id": "249",
+   "abbreviation": "UNT",
+   "location": "North Texas",
+   "torvik_name": "North Texas",
+   "kalshi_codes": [
+    "UNT"
+   ]
+  },
+  {
+   "espn_id": "111",
+   "abbreviation": "NE",
+   "location": "Northeastern",
+   "torvik_name": "Northeastern",
+   "kalshi_codes": [
+    "NE"
+   ]
+  },
+  {
+   "espn_id": "2464",
+   "abbreviation": "NAU",
+   "location": "Northern Arizona",
+   "torvik_name": "Northern Arizona",
+   "kalshi_codes": [
+    "NAU"
+   ]
+  },
+  {
+   "espn_id": "2458",
+   "abbreviation": "UNCO",
+   "location": "Northern Colorado",
+   "torvik_name": "Northern Colorado",
+   "kalshi_codes": [
+    "UNCO"
+   ]
+  },
+  {
+   "espn_id": "2459",
+   "abbreviation": "NIU",
+   "location": "Northern Illinois",
+   "torvik_name": "Northern Illinois",
+   "kalshi_codes": [
+    "NIU"
+   ]
+  },
+  {
+   "espn_id": "2460",
+   "abbreviation": "UNI",
+   "location": "Northern Iowa",
+   "torvik_name": "Northern Iowa",
+   "kalshi_codes": [
+    "UNI"
+   ]
+  },
+  {
+   "espn_id": "94",
+   "abbreviation": "NKU",
+   "location": "Northern Kentucky",
+   "torvik_name": "Northern Kentucky",
+   "kalshi_codes": [
+    "NKU"
+   ]
+  },
+  {
+   "espn_id": "77",
+   "abbreviation": "NU",
+   "location": "Northwestern",
+   "torvik_name": "Northwestern",
+   "kalshi_codes": [
+    "NW"
+   ]
+  },
+  {
+   "espn_id": "2466",
+   "abbreviation": "NWST",
+   "location": "Northwestern State",
+   "torvik_name": "Northwestern St.",
+   "kalshi_codes": [
+    "NWST"
+   ]
+  },
+  {
+   "espn_id": "87",
+   "abbreviation": "ND",
+   "location": "Notre Dame",
+   "torvik_name": "Notre Dame",
+   "kalshi_codes": [
+    "ND"
+   ]
+  },
+  {
+   "espn_id": "2473",
+   "abbreviation": "OAK",
+   "location": "Oakland",
+   "torvik_name": "Oakland",
+   "kalshi_codes": [
+    "OAK"
+   ]
+  },
+  {
+   "espn_id": "195",
+   "abbreviation": "OHIO",
+   "location": "Ohio",
+   "torvik_name": "Ohio",
+   "kalshi_codes": [
+    "OHIO"
+   ]
+  },
+  {
+   "espn_id": "194",
+   "abbreviation": "OSU",
+   "location": "Ohio State",
+   "torvik_name": "Ohio St.",
+   "kalshi_codes": [
+    "OSU"
+   ]
+  },
+  {
+   "espn_id": "201",
+   "abbreviation": "OU",
+   "location": "Oklahoma",
+   "torvik_name": "Oklahoma",
+   "kalshi_codes": [
+    "OKLA"
+   ]
+  },
+  {
+   "espn_id": "197",
+   "abbreviation": "OKST",
+   "location": "Oklahoma State",
+   "torvik_name": "Oklahoma St.",
+   "kalshi_codes": [
+    "OKST"
+   ]
+  },
+  {
+   "espn_id": "295",
+   "abbreviation": "ODU",
+   "location": "Old Dominion",
+   "torvik_name": "Old Dominion",
+   "kalshi_codes": [
+    "ODU"
+   ]
+  },
+  {
+   "espn_id": "145",
+   "abbreviation": "MISS",
+   "location": "Ole Miss",
+   "torvik_name": "Mississippi",
+   "kalshi_codes": [
+    "MISS"
+   ]
+  },
+  {
+   "espn_id": "2437",
+   "abbreviation": "OMA",
+   "location": "Omaha",
+   "torvik_name": "Nebraska Omaha",
+   "kalshi_codes": [
+    "NEOM"
+   ]
+  },
+  {
+   "espn_id": "198",
+   "abbreviation": "ORU",
+   "location": "Oral Roberts",
+   "torvik_name": "Oral Roberts",
+   "kalshi_codes": [
+    "ORU"
+   ]
+  },
+  {
+   "espn_id": "2483",
+   "abbreviation": "ORE",
+   "location": "Oregon",
+   "torvik_name": "Oregon",
+   "kalshi_codes": [
+    "ORE"
+   ]
+  },
+  {
+   "espn_id": "204",
+   "abbreviation": "ORST",
+   "location": "Oregon State",
+   "torvik_name": "Oregon St.",
+   "kalshi_codes": [
+    "ORST"
+   ]
+  },
+  {
+   "espn_id": "279",
+   "abbreviation": "PAC",
+   "location": "Pacific",
+   "torvik_name": "Pacific",
+   "kalshi_codes": [
+    "PAC"
+   ]
+  },
+  {
+   "espn_id": "213",
+   "abbreviation": "PSU",
+   "location": "Penn State",
+   "torvik_name": "Penn St.",
+   "kalshi_codes": [
+    "PSU"
+   ]
+  },
+  {
+   "espn_id": "219",
+   "abbreviation": "PENN",
+   "location": "Pennsylvania",
+   "torvik_name": "Penn",
+   "kalshi_codes": [
+    "PENN"
+   ]
+  },
+  {
+   "espn_id": "2492",
+   "abbreviation": "PEPP",
+   "location": "Pepperdine",
+   "torvik_name": "Pepperdine",
+   "kalshi_codes": [
+    "PEPP"
+   ]
+  },
+  {
+   "espn_id": "221",
+   "abbreviation": "PITT",
+   "location": "Pittsburgh",
+   "torvik_name": "Pittsburgh",
+   "kalshi_codes": [
+    "PITT"
+   ]
+  },
+  {
+   "espn_id": "2501",
+   "abbreviation": "PORT",
+   "location": "Portland",
+   "torvik_name": "Portland",
+   "kalshi_codes": [
+    "PORT"
+   ]
+  },
+  {
+   "espn_id": "2502",
+   "abbreviation": "PRST",
+   "location": "Portland State",
+   "torvik_name": "Portland St.",
+   "kalshi_codes": [
+    "PRST"
+   ]
+  },
+  {
+   "espn_id": "2504",
+   "abbreviation": "PV",
+   "location": "Prairie View A&M",
+   "torvik_name": "Prairie View A&M",
+   "kalshi_codes": [
+    "PV"
+   ]
+  },
+  {
+   "espn_id": "2506",
+   "abbreviation": "PRES",
+   "location": "Presbyterian",
+   "torvik_name": "Presbyterian",
+   "kalshi_codes": [
+    "PRE"
+   ]
+  },
+  {
+   "espn_id": "163",
+   "abbreviation": "PRIN",
+   "location": "Princeton",
+   "torvik_name": "Princeton",
+   "kalshi_codes": [
+    "PRIN"
+   ]
+  },
+  {
+   "espn_id": "2507",
+   "abbreviation": "PROV",
+   "location": "Providence",
+   "torvik_name": "Providence",
+   "kalshi_codes": [
+    "PROV"
+   ]
+  },
+  {
+   "espn_id": "2509",
+   "abbreviation": "PUR",
+   "location": "Purdue",
+   "torvik_name": "Purdue",
+   "kalshi_codes": [
+    "PUR"
+   ]
+  },
+  {
+   "espn_id": "2870",
+   "abbreviation": "PFW",
+   "location": "Purdue Fort Wayne",
+   "torvik_name": "Purdue Fort Wayne",
+   "kalshi_codes": [
+    "PFW"
+   ]
+  },
+  {
+   "espn_id": "2511",
+   "abbreviation": "QUC",
+   "location": "Queens University",
+   "torvik_name": "Queens",
+   "kalshi_codes": [
+    "QUC"
+   ]
+  },
+  {
+   "espn_id": "2514",
+   "abbreviation": "QUIN",
+   "location": "Quinnipiac",
+   "torvik_name": "Quinnipiac",
+   "kalshi_codes": [
+    "QUIN"
+   ]
+  },
+  {
+   "espn_id": "2515",
+   "abbreviation": "RAD",
+   "location": "Radford",
+   "torvik_name": "Radford",
+   "kalshi_codes": [
+    "RAD"
+   ]
+  },
+  {
+   "espn_id": "227",
+   "abbreviation": "URI",
+   "location": "Rhode Island",
+   "torvik_name": "Rhode Island",
+   "kalshi_codes": [
+    "URI"
+   ]
+  },
+  {
+   "espn_id": "242",
+   "abbreviation": "RICE",
+   "location": "Rice",
+   "torvik_name": "Rice",
+   "kalshi_codes": [
+    "RICE"
+   ]
+  },
+  {
+   "espn_id": "257",
+   "abbreviation": "RICH",
+   "location": "Richmond",
+   "torvik_name": "Richmond",
+   "kalshi_codes": [
+    "RICH"
+   ]
+  },
+  {
+   "espn_id": "2520",
+   "abbreviation": "RID",
+   "location": "Rider",
+   "torvik_name": "Rider",
+   "kalshi_codes": [
+    "RID"
+   ]
+  },
+  {
+   "espn_id": "2523",
+   "abbreviation": "RMU",
+   "location": "Robert Morris",
+   "torvik_name": "Robert Morris",
+   "kalshi_codes": [
+    "RMU"
+   ]
+  },
+  {
+   "espn_id": "164",
+   "abbreviation": "RUTG",
+   "location": "Rutgers",
+   "torvik_name": "Rutgers",
+   "kalshi_codes": [
+    "RUTG"
+   ]
+  },
+  {
+   "espn_id": "2545",
+   "abbreviation": "SELA",
+   "location": "SE Louisiana",
+   "torvik_name": "Southeastern Louisiana",
+   "kalshi_codes": [
+    "SELA"
+   ]
+  },
+  {
+   "espn_id": "2565",
+   "abbreviation": "SIUE",
+   "location": "SIU Edwardsville",
+   "torvik_name": "SIU Edwardsville",
+   "kalshi_codes": [
+    "SIUE"
+   ]
+  },
+  {
+   "espn_id": "2567",
+   "abbreviation": "SMU",
+   "location": "SMU",
+   "torvik_name": "SMU",
+   "kalshi_codes": [
+    "SMU"
+   ]
+  },
+  {
+   "espn_id": "16",
+   "abbreviation": "SAC",
+   "location": "Sacramento State",
+   "torvik_name": "Sacramento St.",
+   "kalshi_codes": [
+    "SAC"
+   ]
+  },
+  {
+   "espn_id": "2529",
+   "abbreviation": "SHU",
+   "location": "Sacred Heart",
+   "torvik_name": "Sacred Heart",
+   "kalshi_codes": [
+    "SHU"
+   ]
+  },
+  {
+   "espn_id": "2603",
+   "abbreviation": "JOES",
+   "location": "Saint Joseph's",
+   "torvik_name": "Saint Joseph's",
+   "kalshi_codes": [
+    "JOES"
+   ]
+  },
+  {
+   "espn_id": "139",
+   "abbreviation": "SLU",
+   "location": "Saint Louis",
+   "torvik_name": "Saint Louis",
+   "kalshi_codes": [
+    "SLU"
+   ]
+  },
+  {
+   "espn_id": "2608",
+   "abbreviation": "SMC",
+   "location": "Saint Mary's",
+   "torvik_name": "Saint Mary's",
+   "kalshi_codes": [
+    "SMC"
+   ]
+  },
+  {
+   "espn_id": "2612",
+   "abbreviation": "SPU",
+   "location": "Saint Peter's",
+   "torvik_name": "Saint Peter's",
+   "kalshi_codes": [
+    "SPC"
+   ]
+  },
+  {
+   "espn_id": "2534",
+   "abbreviation": "SHSU",
+   "location": "Sam Houston",
+   "torvik_name": "Sam Houston St.",
+   "kalshi_codes": [
+    "SHSU"
+   ]
+  },
+  {
+   "espn_id": "2535",
+   "abbreviation": "SAM",
+   "location": "Samford",
+   "torvik_name": "Samford",
+   "kalshi_codes": [
+    "SAM"
+   ]
+  },
+  {
+   "espn_id": "301",
+   "abbreviation": "USD",
+   "location": "San Diego",
+   "torvik_name": "San Diego",
+   "kalshi_codes": [
+    "USD"
+   ]
+  },
+  {
+   "espn_id": "21",
+   "abbreviation": "SDSU",
+   "location": "San Diego State",
+   "torvik_name": "San Diego St.",
+   "kalshi_codes": [
+    "SDSU"
+   ]
+  },
+  {
+   "espn_id": "2539",
+   "abbreviation": "SF",
+   "location": "San Francisco",
+   "torvik_name": "San Francisco",
+   "kalshi_codes": [
+    "SF"
+   ]
+  },
+  {
+   "espn_id": "23",
+   "abbreviation": "SJSU",
+   "location": "San Jos\u00e9 State",
+   "torvik_name": "San Jose St.",
+   "kalshi_codes": [
+    "SJSU"
+   ]
+  },
+  {
+   "espn_id": "2541",
+   "abbreviation": "SCU",
+   "location": "Santa Clara",
+   "torvik_name": "Santa Clara",
+   "kalshi_codes": [
+    "SCU"
+   ]
+  },
+  {
+   "espn_id": "2547",
+   "abbreviation": "SEA",
+   "location": "Seattle U",
+   "torvik_name": "Seattle",
+   "kalshi_codes": [
+    "SEA"
+   ]
+  },
+  {
+   "espn_id": "2550",
+   "abbreviation": "HALL",
+   "location": "Seton Hall",
+   "torvik_name": "Seton Hall",
+   "kalshi_codes": [
+    "HALL"
+   ]
+  },
+  {
+   "espn_id": "2561",
+   "abbreviation": "SIE",
+   "location": "Siena",
+   "torvik_name": "Siena",
+   "kalshi_codes": [
+    "SIE"
+   ]
+  },
+  {
+   "espn_id": "6",
+   "abbreviation": "USA",
+   "location": "South Alabama",
+   "torvik_name": "South Alabama",
+   "kalshi_codes": [
+    "USA"
+   ]
+  },
+  {
+   "espn_id": "2579",
+   "abbreviation": "SC",
+   "location": "South Carolina",
+   "torvik_name": "South Carolina",
+   "kalshi_codes": [
+    "SCAR"
+   ]
+  },
+  {
+   "espn_id": "2569",
+   "abbreviation": "SCST",
+   "location": "South Carolina State",
+   "torvik_name": "South Carolina St.",
+   "kalshi_codes": [
+    "SCST"
+   ]
+  },
+  {
+   "espn_id": "2908",
+   "abbreviation": "UPST",
+   "location": "South Carolina Upstate",
+   "torvik_name": "USC Upstate",
+   "kalshi_codes": [
+    "SCUS"
+   ]
+  },
+  {
+   "espn_id": "233",
+   "abbreviation": "SDAK",
+   "location": "South Dakota",
+   "torvik_name": "South Dakota",
+   "kalshi_codes": [
+    "SDAK"
+   ]
+  },
+  {
+   "espn_id": "2571",
+   "abbreviation": "SDST",
+   "location": "South Dakota State",
+   "torvik_name": "South Dakota St.",
+   "kalshi_codes": [
+    "SDST"
+   ]
+  },
+  {
+   "espn_id": "58",
+   "abbreviation": "USF",
+   "location": "South Florida",
+   "torvik_name": "South Florida",
+   "kalshi_codes": [
+    "USF"
+   ]
+  },
+  {
+   "espn_id": "2546",
+   "abbreviation": "SEMO",
+   "location": "Southeast Missouri State",
+   "torvik_name": "Southeast Missouri St.",
+   "kalshi_codes": [
+    "SEMO"
+   ]
+  },
+  {
+   "espn_id": "2582",
+   "abbreviation": "SOU",
+   "location": "Southern",
+   "torvik_name": "Southern",
+   "kalshi_codes": [
+    "SOU"
+   ]
+  },
+  {
+   "espn_id": "79",
+   "abbreviation": "SIU",
+   "location": "Southern Illinois",
+   "torvik_name": "Southern Illinois",
+   "kalshi_codes": [
+    "SIU"
+   ]
+  },
+  {
+   "espn_id": "88",
+   "abbreviation": "USI",
+   "location": "Southern Indiana",
+   "torvik_name": "Southern Indiana",
+   "kalshi_codes": [
+    "USI"
+   ]
+  },
+  {
+   "espn_id": "2572",
+   "abbreviation": "USM",
+   "location": "Southern Miss",
+   "torvik_name": "Southern Miss",
+   "kalshi_codes": [
+    "USM"
+   ]
+  },
+  {
+   "espn_id": "253",
+   "abbreviation": "SUU",
+   "location": "Southern Utah",
+   "torvik_name": "Southern Utah",
+   "kalshi_codes": [
+    "SUU"
+   ]
+  },
+  {
+   "espn_id": "179",
+   "abbreviation": "SBU",
+   "location": "St. Bonaventure",
+   "torvik_name": "St. Bonaventure",
+   "kalshi_codes": [
+    "SBON"
+   ]
+  },
+  {
+   "espn_id": "2599",
+   "abbreviation": "SJU",
+   "location": "St. John's",
+   "torvik_name": "St. John's",
+   "kalshi_codes": [
+    "SJU"
+   ]
+  },
+  {
+   "espn_id": "2900",
+   "abbreviation": "STMN",
+   "location": "St. Thomas",
+   "torvik_name": "St. Thomas",
+   "kalshi_codes": [
+    "UST"
+   ]
+  },
+  {
+   "espn_id": "24",
+   "abbreviation": "STAN",
+   "location": "Stanford",
+   "torvik_name": "Stanford",
+   "kalshi_codes": [
+    "STAN"
+   ]
+  },
+  {
+   "espn_id": "2617",
+   "abbreviation": "SFA",
+   "location": "Stephen F. Austin",
+   "torvik_name": "Stephen F. Austin",
+   "kalshi_codes": [
+    "SFA"
+   ]
+  },
+  {
+   "espn_id": "56",
+   "abbreviation": "STET",
+   "location": "Stetson",
+   "torvik_name": "Stetson",
+   "kalshi_codes": [
+    "STET"
+   ]
+  },
+  {
+   "espn_id": "284",
+   "abbreviation": "STO",
+   "location": "Stonehill",
+   "torvik_name": "Stonehill",
+   "kalshi_codes": [
+    "STNH"
+   ]
+  },
+  {
+   "espn_id": "2619",
+   "abbreviation": "STBK",
+   "location": "Stony Brook",
+   "torvik_name": "Stony Brook",
+   "kalshi_codes": [
+    "STON"
+   ]
+  },
+  {
+   "espn_id": "183",
+   "abbreviation": "SYR",
+   "location": "Syracuse",
+   "torvik_name": "Syracuse",
+   "kalshi_codes": [
+    "SYR"
+   ]
+  },
+  {
+   "espn_id": "2628",
+   "abbreviation": "TCU",
+   "location": "TCU",
+   "torvik_name": "TCU",
+   "kalshi_codes": [
+    "TCU"
+   ]
+  },
+  {
+   "espn_id": "2627",
+   "abbreviation": "TAR",
+   "location": "Tarleton State",
+   "torvik_name": "Tarleton St.",
+   "kalshi_codes": [
+    "TARL"
+   ]
+  },
+  {
+   "espn_id": "218",
+   "abbreviation": "TEM",
+   "location": "Temple",
+   "torvik_name": "Temple",
+   "kalshi_codes": [
+    "TEM"
+   ]
+  },
+  {
+   "espn_id": "2633",
+   "abbreviation": "TENN",
+   "location": "Tennessee",
+   "torvik_name": "Tennessee",
+   "kalshi_codes": [
+    "TENN"
+   ]
+  },
+  {
+   "espn_id": "2634",
+   "abbreviation": "TNST",
+   "location": "Tennessee State",
+   "torvik_name": "Tennessee St.",
+   "kalshi_codes": [
+    "TNST"
+   ]
+  },
+  {
+   "espn_id": "2635",
+   "abbreviation": "TNTC",
+   "location": "Tennessee Tech",
+   "torvik_name": "Tennessee Tech",
+   "kalshi_codes": [
+    "TNTC"
+   ]
+  },
+  {
+   "espn_id": "251",
+   "abbreviation": "TEX",
+   "location": "Texas",
+   "torvik_name": "Texas",
+   "kalshi_codes": [
+    "TEX"
+   ]
+  },
+  {
+   "espn_id": "245",
+   "abbreviation": "TA&M",
+   "location": "Texas A&M",
+   "torvik_name": "Texas A&M",
+   "kalshi_codes": [
+    "TXAM"
+   ]
+  },
+  {
+   "espn_id": "357",
+   "abbreviation": "AMCC",
+   "location": "Texas A&M-Corpus Christi",
+   "torvik_name": "Texas A&M Corpus Chris",
+   "kalshi_codes": [
+    "AMCC"
+   ]
+  },
+  {
+   "espn_id": "2640",
+   "abbreviation": "TXSO",
+   "location": "Texas Southern",
+   "torvik_name": "Texas Southern",
+   "kalshi_codes": [
+    "TXSO"
+   ]
+  },
+  {
+   "espn_id": "326",
+   "abbreviation": "TXST",
+   "location": "Texas State",
+   "torvik_name": "Texas St.",
+   "kalshi_codes": [
+    "TXST"
+   ]
+  },
+  {
+   "espn_id": "2641",
+   "abbreviation": "TTU",
+   "location": "Texas Tech",
+   "torvik_name": "Texas Tech",
+   "kalshi_codes": [
+    "TTU"
+   ]
+  },
+  {
+   "espn_id": "2643",
+   "abbreviation": "CIT",
+   "location": "The Citadel",
+   "torvik_name": "The Citadel",
+   "kalshi_codes": [
+    "CIT"
+   ]
+  },
+  {
+   "espn_id": "2649",
+   "abbreviation": "TOL",
+   "location": "Toledo",
+   "torvik_name": "Toledo",
+   "kalshi_codes": [
+    "TOL"
+   ]
+  },
+  {
+   "espn_id": "119",
+   "abbreviation": "TOW",
+   "location": "Towson",
+   "torvik_name": "Towson",
+   "kalshi_codes": [
+    "TOWS"
+   ]
+  },
+  {
+   "espn_id": "2653",
+   "abbreviation": "TROY",
+   "location": "Troy",
+   "torvik_name": "Troy",
+   "kalshi_codes": [
+    "TROY"
+   ]
+  },
+  {
+   "espn_id": "2655",
+   "abbreviation": "TULN",
+   "location": "Tulane",
+   "torvik_name": "Tulane",
+   "kalshi_codes": [
+    "TULN"
+   ]
+  },
+  {
+   "espn_id": "202",
+   "abbreviation": "TLSA",
+   "location": "Tulsa",
+   "torvik_name": "Tulsa",
+   "kalshi_codes": [
+    "TLSA"
+   ]
+  },
+  {
+   "espn_id": "5",
+   "abbreviation": "UAB",
+   "location": "UAB",
+   "torvik_name": "UAB",
+   "kalshi_codes": [
+    "UAB"
+   ]
+  },
+  {
+   "espn_id": "399",
+   "abbreviation": "UALB",
+   "location": "UAlbany",
+   "torvik_name": "Albany",
+   "kalshi_codes": [
+    "ALBY"
+   ]
+  },
+  {
+   "espn_id": "302",
+   "abbreviation": "UCD",
+   "location": "UC Davis",
+   "torvik_name": "UC Davis",
+   "kalshi_codes": [
+    "UCD"
+   ]
+  },
+  {
+   "espn_id": "300",
+   "abbreviation": "UCI",
+   "location": "UC Irvine",
+   "torvik_name": "UC Irvine",
+   "kalshi_codes": [
+    "UCI"
+   ]
+  },
+  {
+   "espn_id": "27",
+   "abbreviation": "UCR",
+   "location": "UC Riverside",
+   "torvik_name": "UC Riverside",
+   "kalshi_codes": [
+    "UCRV"
+   ]
+  },
+  {
+   "espn_id": "28",
+   "abbreviation": "UCSD",
+   "location": "UC San Diego",
+   "torvik_name": "UC San Diego",
+   "kalshi_codes": [
+    "UCSD"
+   ]
+  },
+  {
+   "espn_id": "2540",
+   "abbreviation": "UCSB",
+   "location": "UC Santa Barbara",
+   "torvik_name": "UC Santa Barbara",
+   "kalshi_codes": [
+    "UCSB"
+   ]
+  },
+  {
+   "espn_id": "2116",
+   "abbreviation": "UCF",
+   "location": "UCF",
+   "torvik_name": "UCF",
+   "kalshi_codes": [
+    "UCF"
+   ]
+  },
+  {
+   "espn_id": "26",
+   "abbreviation": "UCLA",
+   "location": "UCLA",
+   "torvik_name": "UCLA",
+   "kalshi_codes": [
+    "UCLA"
+   ]
+  },
+  {
+   "espn_id": "41",
+   "abbreviation": "CONN",
+   "location": "UConn",
+   "torvik_name": "Connecticut",
+   "kalshi_codes": [
+    "CONN"
+   ]
+  },
+  {
+   "espn_id": "82",
+   "abbreviation": "UIC",
+   "location": "UIC",
+   "torvik_name": "Illinois Chicago",
+   "kalshi_codes": [
+    "UIC"
+   ]
+  },
+  {
+   "espn_id": "2433",
+   "abbreviation": "ULM",
+   "location": "UL Monroe",
+   "torvik_name": "Louisiana Monroe",
+   "kalshi_codes": [
+    "ULM"
+   ]
+  },
+  {
+   "espn_id": "2378",
+   "abbreviation": "UMBC",
+   "location": "UMBC",
+   "torvik_name": "UMBC",
+   "kalshi_codes": [
+    "UMBC"
+   ]
+  },
+  {
+   "espn_id": "2349",
+   "abbreviation": "UML",
+   "location": "UMass Lowell",
+   "torvik_name": "UMass Lowell",
+   "kalshi_codes": [
+    "MASSL"
+   ]
+  },
+  {
+   "espn_id": "2427",
+   "abbreviation": "UNCA",
+   "location": "UNC Asheville",
+   "torvik_name": "UNC Asheville",
+   "kalshi_codes": [
+    "UNCA"
+   ]
+  },
+  {
+   "espn_id": "2430",
+   "abbreviation": "UNCG",
+   "location": "UNC Greensboro",
+   "torvik_name": "UNC Greensboro",
+   "kalshi_codes": [
+    "UNCG"
+   ]
+  },
+  {
+   "espn_id": "350",
+   "abbreviation": "UNCW",
+   "location": "UNC Wilmington",
+   "torvik_name": "UNC Wilmington",
+   "kalshi_codes": [
+    "UNCW"
+   ]
+  },
+  {
+   "espn_id": "2439",
+   "abbreviation": "UNLV",
+   "location": "UNLV",
+   "torvik_name": "UNLV",
+   "kalshi_codes": [
+    "UNLV"
+   ]
+  },
+  {
+   "espn_id": "30",
+   "abbreviation": "USC",
+   "location": "USC",
+   "torvik_name": "USC",
+   "kalshi_codes": [
+    "USC"
+   ]
+  },
+  {
+   "espn_id": "250",
+   "abbreviation": "UTA",
+   "location": "UT Arlington",
+   "torvik_name": "UT Arlington",
+   "kalshi_codes": [
+    "UTA"
+   ]
+  },
+  {
+   "espn_id": "2630",
+   "abbreviation": "UTM",
+   "location": "UT Martin",
+   "torvik_name": "Tennessee Martin",
+   "kalshi_codes": [
+    "UTM"
+   ]
+  },
+  {
+   "espn_id": "292",
+   "abbreviation": "RGV",
+   "location": "UT Rio Grande Valley",
+   "torvik_name": "UT Rio Grande Valley",
+   "kalshi_codes": [
+    "UTRGV"
+   ]
+  },
+  {
+   "espn_id": "2638",
+   "abbreviation": "UTEP",
+   "location": "UTEP",
+   "torvik_name": "UTEP",
+   "kalshi_codes": [
+    "UTEP"
+   ]
+  },
+  {
+   "espn_id": "2636",
+   "abbreviation": "UTSA",
+   "location": "UTSA",
+   "torvik_name": "UTSA",
+   "kalshi_codes": [
+    "UTSA"
+   ]
+  },
+  {
+   "espn_id": "254",
+   "abbreviation": "UTAH",
+   "location": "Utah",
+   "torvik_name": "Utah",
+   "kalshi_codes": [
+    "UTAH"
+   ]
+  },
+  {
+   "espn_id": "328",
+   "abbreviation": "USU",
+   "location": "Utah State",
+   "torvik_name": "Utah St.",
+   "kalshi_codes": [
+    "USU"
+   ]
+  },
+  {
+   "espn_id": "3101",
+   "abbreviation": "UTU",
+   "location": "Utah Tech",
+   "torvik_name": "Utah Tech",
+   "kalshi_codes": [
+    "UTU"
+   ]
+  },
+  {
+   "espn_id": "3084",
+   "abbreviation": "UVU",
+   "location": "Utah Valley",
+   "torvik_name": "Utah Valley",
+   "kalshi_codes": [
+    "UVU"
+   ]
+  },
+  {
+   "espn_id": "2670",
+   "abbreviation": "VCU",
+   "location": "VCU",
+   "torvik_name": "VCU",
+   "kalshi_codes": [
+    "VCU"
+   ]
+  },
+  {
+   "espn_id": "2678",
+   "abbreviation": "VMI",
+   "location": "VMI",
+   "torvik_name": "VMI",
+   "kalshi_codes": [
+    "VMI"
+   ]
+  },
+  {
+   "espn_id": "2674",
+   "abbreviation": "VAL",
+   "location": "Valparaiso",
+   "torvik_name": "Valparaiso",
+   "kalshi_codes": [
+    "VALP"
+   ]
+  },
+  {
+   "espn_id": "238",
+   "abbreviation": "VAN",
+   "location": "Vanderbilt",
+   "torvik_name": "Vanderbilt",
+   "kalshi_codes": [
+    "VAN"
+   ]
+  },
+  {
+   "espn_id": "261",
+   "abbreviation": "UVM",
+   "location": "Vermont",
+   "torvik_name": "Vermont",
+   "kalshi_codes": [
+    "UVM"
+   ]
+  },
+  {
+   "espn_id": "222",
+   "abbreviation": "VILL",
+   "location": "Villanova",
+   "torvik_name": "Villanova",
+   "kalshi_codes": [
+    "VILL"
+   ]
+  },
+  {
+   "espn_id": "258",
+   "abbreviation": "UVA",
+   "location": "Virginia",
+   "torvik_name": "Virginia",
+   "kalshi_codes": [
+    "UVA"
+   ]
+  },
+  {
+   "espn_id": "259",
+   "abbreviation": "VT",
+   "location": "Virginia Tech",
+   "torvik_name": "Virginia Tech",
+   "kalshi_codes": [
+    "VT"
+   ]
+  },
+  {
+   "espn_id": "2681",
+   "abbreviation": "WAG",
+   "location": "Wagner",
+   "torvik_name": "Wagner",
+   "kalshi_codes": [
+    "WAG"
+   ]
+  },
+  {
+   "espn_id": "154",
+   "abbreviation": "WAKE",
+   "location": "Wake Forest",
+   "torvik_name": "Wake Forest",
+   "kalshi_codes": [
+    "WAKE"
+   ]
+  },
+  {
+   "espn_id": "264",
+   "abbreviation": "WASH",
+   "location": "Washington",
+   "torvik_name": "Washington",
+   "kalshi_codes": [
+    "WASH"
+   ]
+  },
+  {
+   "espn_id": "265",
+   "abbreviation": "WSU",
+   "location": "Washington State",
+   "torvik_name": "Washington St.",
+   "kalshi_codes": [
+    "WSU"
+   ]
+  },
+  {
+   "espn_id": "2692",
+   "abbreviation": "WEB",
+   "location": "Weber State",
+   "torvik_name": "Weber St.",
+   "kalshi_codes": [
+    "WEB"
+   ]
+  },
+  {
+   "espn_id": "2697",
+   "abbreviation": "UWF",
+   "location": "West Florida",
+   "torvik_name": "West Florida",
+   "kalshi_codes": [
+    "UWFL"
+   ]
+  },
+  {
+   "espn_id": "2698",
+   "abbreviation": "WGA",
+   "location": "West Georgia",
+   "torvik_name": "West Georgia",
+   "kalshi_codes": [
+    "UWGA"
+   ]
+  },
+  {
+   "espn_id": "277",
+   "abbreviation": "WVU",
+   "location": "West Virginia",
+   "torvik_name": "West Virginia",
+   "kalshi_codes": [
+    "WVU"
+   ]
+  },
+  {
+   "espn_id": "2717",
+   "abbreviation": "WCU",
+   "location": "Western Carolina",
+   "torvik_name": "Western Carolina",
+   "kalshi_codes": [
+    "WCU"
+   ]
+  },
+  {
+   "espn_id": "2710",
+   "abbreviation": "WIU",
+   "location": "Western Illinois",
+   "torvik_name": "Western Illinois",
+   "kalshi_codes": [
+    "WIU"
+   ]
+  },
+  {
+   "espn_id": "98",
+   "abbreviation": "WKU",
+   "location": "Western Kentucky",
+   "torvik_name": "Western Kentucky",
+   "kalshi_codes": [
+    "WKU"
+   ]
+  },
+  {
+   "espn_id": "2711",
+   "abbreviation": "WMU",
+   "location": "Western Michigan",
+   "torvik_name": "Western Michigan",
+   "kalshi_codes": [
+    "WMU"
+   ]
+  },
+  {
+   "espn_id": "2724",
+   "abbreviation": "WICH",
+   "location": "Wichita State",
+   "torvik_name": "Wichita St.",
+   "kalshi_codes": [
+    "WICH"
+   ]
+  },
+  {
+   "espn_id": "2729",
+   "abbreviation": "W&M",
+   "location": "William & Mary",
+   "torvik_name": "William & Mary",
+   "kalshi_codes": [
+    "WM"
+   ]
+  },
+  {
+   "espn_id": "2737",
+   "abbreviation": "WIN",
+   "location": "Winthrop",
+   "torvik_name": "Winthrop",
+   "kalshi_codes": [
+    "WIN"
+   ]
+  },
+  {
+   "espn_id": "275",
+   "abbreviation": "WIS",
+   "location": "Wisconsin",
+   "torvik_name": "Wisconsin",
+   "kalshi_codes": [
+    "WIS"
+   ]
+  },
+  {
+   "espn_id": "2747",
+   "abbreviation": "WOF",
+   "location": "Wofford",
+   "torvik_name": "Wofford",
+   "kalshi_codes": [
+    "WOF"
+   ]
+  },
+  {
+   "espn_id": "2750",
+   "abbreviation": "WRST",
+   "location": "Wright State",
+   "torvik_name": "Wright St.",
+   "kalshi_codes": [
+    "WRST"
+   ]
+  },
+  {
+   "espn_id": "2751",
+   "abbreviation": "WYO",
+   "location": "Wyoming",
+   "torvik_name": "Wyoming",
+   "kalshi_codes": [
+    "WYO"
+   ]
+  },
+  {
+   "espn_id": "2752",
+   "abbreviation": "XAV",
+   "location": "Xavier",
+   "torvik_name": "Xavier",
+   "kalshi_codes": [
+    "XAV"
+   ]
+  },
+  {
+   "espn_id": "43",
+   "abbreviation": "YALE",
+   "location": "Yale",
+   "torvik_name": "Yale",
+   "kalshi_codes": [
+    "YALE"
+   ]
+  },
+  {
+   "espn_id": "2754",
+   "abbreviation": "YSU",
+   "location": "Youngstown State",
+   "torvik_name": "Youngstown St.",
+   "kalshi_codes": [
+    "YSU"
+   ]
+  }
+ ],
+ "non_d1_kalshi_codes": [
+  "AIC",
+  "AUM",
+  "AVE",
+  "BETH",
+  "BLOOM",
+  "BLUE",
+  "BOBJ",
+  "BRES",
+  "BRST",
+  "BUP",
+  "CBAP",
+  "CC",
+  "CHST",
+  "CUPR",
+  "DILL",
+  "ECCC",
+  "EMCR",
+  "FC",
+  "FISK",
+  "FPU",
+  "GBC",
+  "IUSB",
+  "JARV",
+  "JWRI",
+  "KCU",
+  "LAVU",
+  "LC",
+  "MHAM",
+  "MID",
+  "MNTO",
+  "MRCY",
+  "NCF",
+  "PC",
+  "PIE",
+  "PSUA",
+  "PSUB",
+  "RIV",
+  "SVU",
+  "SWAU",
+  "TC",
+  "UHH",
+  "UMA",
+  "UNTD",
+  "VASS",
+  "VIT",
+  "VOOR",
+  "VSURK",
+  "VUL",
+  "WARN",
+  "WAU",
+  "WC",
+  "WCBC",
+  "WCMA",
+  "WLMT",
+  "WORC",
+  "WVT",
+  "YCNY"
+ ],
+ "reviewed_title_aliases": {
+  "CCSU": "Central Connecticut St.",
+  "FDU": "FDU",
+  "MASS": "UMass",
+  "SOU": "Southern University",
+  "ALBY": "University at Albany"
+ }
+}
