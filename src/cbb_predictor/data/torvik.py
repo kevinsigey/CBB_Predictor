@@ -46,6 +46,8 @@ def fetch_season(year: int, cache_dir: Path = CACHE / "torvik", max_age_hours: f
         time.sleep(wait)
     r = requests.get(URL.format(year=year), timeout=60)
     _last_fetch[0] = time.monotonic()
+    if r.status_code == 403:  # Torvik refuses some hosts outright (GitHub Actions runners, 2026-12-09)
+        raise TorvikBlocked(f"Torvik refused {year} with 403 from this host")
     r.raise_for_status()
     if r.text.lstrip().startswith("<"):
         raise TorvikBlocked(f"Torvik returned HTML for {year}, not CSV (bot check?)")

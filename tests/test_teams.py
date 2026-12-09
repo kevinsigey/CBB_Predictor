@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from cbb_predictor.data import teams
-from cbb_predictor.data.torvik import load_seasons
+from cbb_predictor.data.torvik import TorvikBlocked, load_seasons
 
 LINES = Path(__file__).resolve().parents[1] / "data" / "lines"
 
@@ -32,7 +32,10 @@ def test_365_teams():
 
 
 def test_every_current_d1_torvik_team_maps():
-    df = load_seasons([2027]).query("d1_both")
+    try:
+        df = load_seasons([2027]).query("d1_both")
+    except TorvikBlocked as e:  # GitHub runners get a 403; the check runs wherever Torvik is reachable
+        pytest.skip(str(e))
     missing = {n for n in set(df.home) | set(df.away) if teams.by_torvik(n) is None}
     assert not missing, sorted(missing)
 

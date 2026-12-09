@@ -43,3 +43,17 @@ def test_html_raises_and_cache_untouched(tmp_path, monkeypatch):
     with pytest.raises(TorvikBlocked):
         fetch_season(2025, tmp_path)
     assert not any(tmp_path.iterdir())
+
+
+def test_403_is_a_bot_wall(tmp_path, monkeypatch):
+    class Resp:
+        status_code = 403
+        text = "Forbidden"
+
+        def raise_for_status(self):
+            raise torvik.requests.HTTPError("403")
+
+    monkeypatch.setattr(torvik.requests, "get", lambda *a, **k: Resp())
+    with pytest.raises(TorvikBlocked):
+        fetch_season(2027, tmp_path)
+    assert not any(tmp_path.iterdir())
