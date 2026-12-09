@@ -2,8 +2,8 @@
 
 Efficiency: two rows per game (each side's offence). Target 100*pts/poss minus the weighted league mean, minus the
 prior's off[team] + dfn[opp]. Design: +1 off[team], +1 dfn[opp], hca = +1 home / -1 away / 0 neutral. Recency weights
-0.5 ** (age_days / half_life_days). Only team columns are penalised (alpha pseudo-games toward the prior); hca and the
-league mean are not. Tempo: one row per game, possessions minus league mean, +1 tempo[home] +1 tempo[away].
+0.5 ** (age_days / half_life_days). Team columns are penalised toward the prior (alpha pseudo-games); hca is penalised toward
+the prior's hca (or 3.0 cold) with hca_alpha, so opening-week buy-games can't inflate it; the league mean is not penalised. Tempo: one row per game, possessions minus league mean, +1 tempo[home] +1 tempo[away].
 dfn is points ALLOWED per 100 relative to league: higher is worse. Teams are keyed by whatever names the frame uses.
 """
 from __future__ import annotations
@@ -21,6 +21,7 @@ from scipy.sparse.linalg import lsqr
 class Params:
     half_life_days: float = 45.0
     alpha: float = 10.0
+    hca_alpha: float = 300.0  # pseudo-rows holding home court at the prior's value until enough games say otherwise
 
 
 @dataclass
@@ -37,14 +38,15 @@ class Ratings:
 LEAGUE_EFF, LEAGUE_TEMPO, DEFAULT_HCA = 105.0, 68.0, 3.0  # used only when there are no games at all
 
 
-def _solve(X, y, w, n_pen: int, alpha: float) -> np.ndarray:
+def _solve(X, y, w, pen: np.ndarray) -> np.ndarray:
+    """Weighted least squares with a ridge penalty `pen[j]` on column j (0 = unpenalised), toward zero."""
     sw = np.sqrt(w)
     A = sparse.diags(sw) @ X
     b = sw * y
-    pen = sparse.hstack([sparse.identity(n_pen) * np.sqrt(alpha),
-                         sparse.csr_matrix((n_pen, X.shape[1] - n_pen))])
-    A = sparse.vstack([A, pen]).tocsr()
-    b = np.concatenate([b, np.zeros(n_pen)])
+    cols = np.flatnonzero(pen)
+    P = sparse.csr_matrix((np.sqrt(pen[cols]), (np.arange(len(cols)), cols)), shape=(len(cols), X.shape[1]))
+    A = sparse.vstack([A, P]).tocsr()
+    b = np.concatenate([b, np.zeros(len(cols))])
     return lsqr(A, b, atol=1e-10, btol=1e-10, iter_lim=10000)[0]
 
 
@@ -73,13 +75,15 @@ def fit_ratings(games: pd.DataFrame, asof: date, prior: Ratings | None, params: 
     league_eff = float(np.average(eff, weights=w))
     tm, op = np.concatenate([h, a]), np.concatenate([a, h])
     hca_col = np.concatenate([side, -side])
-    prior_part = np.array([p_off.get(teams[t], 0.0) + p_dfn.get(teams[o], 0.0) for t, o in zip(tm, op)])
+    hca0 = prior.hca if prior else DEFAULT_HCA
+    prior_part = np.array([p_off.get(teams[t], 0.0) + p_dfn.get(teams[o], 0.0) for t, o in zip(tm, op)]) + hca0 * hca_col
     m = len(eff)
     rows = np.arange(m)
     X = sparse.csr_matrix((np.concatenate([np.ones(m), np.ones(m), hca_col]),
                            (np.concatenate([rows, rows, rows]), np.concatenate([tm, n + op, np.full(m, 2 * n)]))),
                           shape=(m, 2 * n + 1))
-    beta = _solve(X, eff - league_eff - prior_part, w, 2 * n, params.alpha)
+    pen = np.concatenate([np.full(2 * n, params.alpha), [params.hca_alpha]])
+    beta = _solve(X, eff - league_eff - prior_part, w, pen)
     off = {t: p_off.get(t, 0.0) + beta[i] for t, i in idx.items()}
     dfn = {t: p_dfn.get(t, 0.0) + beta[n + i] for t, i in idx.items()}
 
@@ -89,9 +93,9 @@ def fit_ratings(games: pd.DataFrame, asof: date, prior: Ratings | None, params: 
     r2 = np.arange(k)
     Xt = sparse.csr_matrix((np.ones(2 * k), (np.concatenate([r2, r2]), np.concatenate([h, a]))), shape=(k, n))
     prior_t = np.array([p_tmp.get(teams[x], 0.0) + p_tmp.get(teams[y], 0.0) for x, y in zip(h, a)])
-    bt = _solve(Xt, poss - league_tempo - prior_t, w_game, n, params.alpha)
+    bt = _solve(Xt, poss - league_tempo - prior_t, w_game, np.full(n, params.alpha))
     tempo = {t: p_tmp.get(t, 0.0) + bt[i] for t, i in idx.items()}
-    return Ratings(off, dfn, tempo, league_eff, league_tempo, float(beta[2 * n]), asof)
+    return Ratings(off, dfn, tempo, league_eff, league_tempo, hca0 + float(beta[2 * n]), asof)
 
 
 def predict(r: Ratings, home: str, away: str, neutral: bool) -> tuple[float, float]:

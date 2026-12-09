@@ -23,7 +23,10 @@ def fetch_player_box(year: int, cache_dir: Path = CACHE / "hoopr") -> pd.DataFra
         tmp.write_bytes(r.content)
         tmp.replace(path)
     df = pd.read_parquet(path, columns=COLUMNS)
-    df["team_id"] = df.team_id.astype(str)
-    df["athlete_id"] = df.athlete_id.astype(str)
+    # hoopR stores ids as int32 in some seasons and float64 in others: "4897438.0" != "4897438". Normalise through Int64,
+    # and drop rows with no athlete id (they would otherwise all become "nan" and match each other across seasons).
+    for col in ("team_id", "athlete_id"):
+        df[col] = pd.to_numeric(df[col], errors="coerce").astype("Int64")
+    df = df.dropna(subset=["team_id", "athlete_id"]).astype({"team_id": str, "athlete_id": str})
     df["minutes"] = pd.to_numeric(df.minutes, errors="coerce").fillna(0.0)
     return df

@@ -74,3 +74,14 @@ def test_unplayed_and_non_d1_rows_are_ignored():
     junk = GAMES.head(30).assign(played=False, home_pts=np.nan, away_pts=np.nan)
     junk2 = GAMES.head(30).assign(d1_both=False, home_pts=999.0)
     assert fit_ratings(pd.concat([GAMES, junk, junk2]), ASOF, None) == fit_ratings(GAMES, ASOF, None)
+
+
+def test_home_court_does_not_absorb_opening_week_buy_games():
+    """Opening week: strong hosts crush weak visitors. With few games, the margin belongs to team strength, not home court."""
+    rows = []
+    for i in range(8):
+        rows.append({"season": 2027, "game_id": f"b{i}", "date": pd.Timestamp("2026-11-03"), "home": f"BIG{i}",
+                     "away": f"SMALL{i}", "neutral": False, "d1_both": True, "played": True, "poss": 70.0,
+                     "home_pts": 90.0, "away_pts": 60.0})
+    r = fit_ratings(pd.DataFrame(rows), date(2026, 11, 4), None)
+    assert abs(r.hca - 3.0) < 1.5

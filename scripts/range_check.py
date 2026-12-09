@@ -17,12 +17,12 @@ from cbb_predictor.data import teams  # noqa: E402
 from cbb_predictor.data.hoopr import fetch_player_box  # noqa: E402
 from cbb_predictor.data.torvik import load_seasons  # noqa: E402
 from cbb_predictor.features.priors import preseason_prior  # noqa: E402
-from cbb_predictor.features.returning import returning_minutes  # noqa: E402
+from cbb_predictor.features.returning import early_roster, returning_minutes  # noqa: E402
 from cbb_predictor.pipeline.backtest import final_ratings, walk_season  # noqa: E402
 
 
 def returning_by_torvik(season: int) -> pd.Series:
-    s = returning_minutes(fetch_player_box(season - 1), fetch_player_box(season))
+    s = returning_minutes(fetch_player_box(season - 1), early_roster(fetch_player_box(season)))
     names = {}
     for espn_id, share in s.items():
         try:
@@ -49,6 +49,8 @@ def main() -> int:
                 lines.append(f"| {season} | {name} | {len(df)} | {mae(df.pred_margin - df.actual_margin):.2f} | "
                              f"{mae(df.tv_margin - df.actual_margin):.2f} | {mae(df.pred_total - df.actual_total):.2f} | "
                              f"{mae(df.tv_total - df.actual_total):.2f} |")
+        if season == 2026:
+            break  # no 2027 prior needed here
         prior = preseason_prior(final_ratings(season, games, prior), returning_by_torvik(season + 1))
     print("\n".join(lines))
     return 0

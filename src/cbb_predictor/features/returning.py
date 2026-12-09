@@ -1,7 +1,8 @@
 """Returning-minutes share: how much of last season's floor time comes back to the same team.
 
-"Appears in season s" uses the whole season's box scores as a stand-in for the preseason roster, which is public
-before tip-off. That is a roster approximation, not result leakage.
+"Appears in season s" means appears in the season's first `days` days (`early_roster`): the opening roster, known before
+the prior is used. Reading the whole season would count a returner injured in December as gone (outcome knowledge),
+and the backtest would see a different roster from the live run.
 """
 from __future__ import annotations
 
@@ -19,3 +20,9 @@ def returning_minutes(prev: pd.DataFrame, cur: pd.DataFrame) -> pd.Series:
     kept = p[p.ret].groupby("team_id").minutes.sum().reindex(total.index, fill_value=0.0)
     share = (kept / total.where(total > 0)).astype(float)
     return share.reindex(pd.Index(cur.team_id.unique(), name="team_id"))
+
+
+def early_roster(cur: pd.DataFrame, days: int = 14) -> pd.DataFrame:
+    """Player box rows from the first `days` days of the season."""
+    start = cur.game_date.min()
+    return cur[cur.game_date < start + pd.Timedelta(days=days)]
