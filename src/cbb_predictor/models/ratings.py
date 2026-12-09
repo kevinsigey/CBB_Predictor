@@ -1,0 +1,103 @@
+"""Opponent-adjusted, tempo-free efficiency ratings (Torvik/KenPom style), fitted by weighted ridge toward a prior.
+
+Efficiency: two rows per game (each side's offence). Target 100*pts/poss minus the weighted league mean, minus the
+prior's off[team] + dfn[opp]. Design: +1 off[team], +1 dfn[opp], hca = +1 home / -1 away / 0 neutral. Recency weights
+0.5 ** (age_days / half_life_days). Only team columns are penalised (alpha pseudo-games toward the prior); hca and the
+league mean are not. Tempo: one row per game, possessions minus league mean, +1 tempo[home] +1 tempo[away].
+dfn is points ALLOWED per 100 relative to league: higher is worse. Teams are keyed by whatever names the frame uses.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+
+import numpy as np
+import pandas as pd
+from scipy import sparse
+from scipy.sparse.linalg import lsqr
+
+
+@dataclass(frozen=True)
+class Params:
+    half_life_days: float = 45.0
+    alpha: float = 10.0
+
+
+@dataclass
+class Ratings:
+    off: dict[str, float]
+    dfn: dict[str, float]
+    tempo: dict[str, float]
+    league_eff: float
+    league_tempo: float
+    hca: float
+    asof: date
+
+
+LEAGUE_EFF, LEAGUE_TEMPO, DEFAULT_HCA = 105.0, 68.0, 3.0  # used only when there are no games at all
+
+
+def _solve(X, y, w, n_pen: int, alpha: float) -> np.ndarray:
+    sw = np.sqrt(w)
+    A = sparse.diags(sw) @ X
+    b = sw * y
+    pen = sparse.hstack([sparse.identity(n_pen) * np.sqrt(alpha),
+                         sparse.csr_matrix((n_pen, X.shape[1] - n_pen))])
+    A = sparse.vstack([A, pen]).tocsr()
+    b = np.concatenate([b, np.zeros(n_pen)])
+    return lsqr(A, b, atol=1e-10, btol=1e-10, iter_lim=10000)[0]
+
+
+def fit_ratings(games: pd.DataFrame, asof: date, prior: Ratings | None, params: Params = Params()) -> Ratings:
+    g = games[games.played & games.d1_both & (games.date < pd.Timestamp(asof))]
+    p_off = prior.off if prior else {}
+    p_dfn = prior.dfn if prior else {}
+    p_tmp = prior.tempo if prior else {}
+    if g.empty:
+        return Ratings(dict(p_off), dict(p_dfn), dict(p_tmp),
+                       prior.league_eff if prior else LEAGUE_EFF, prior.league_tempo if prior else LEAGUE_TEMPO,
+                       prior.hca if prior else DEFAULT_HCA, asof)
+    teams = sorted(set(g.home) | set(g.away) | set(p_off))
+    idx = {t: i for i, t in enumerate(teams)}
+    n = len(teams)
+    age = (pd.Timestamp(asof) - g.date).dt.days.to_numpy()
+    w_game = 0.5 ** (age / params.half_life_days)
+    h = g.home.map(idx).to_numpy()
+    a = g.away.map(idx).to_numpy()
+    side = np.where(g.neutral.to_numpy(), 0.0, 1.0)
+    poss = g.poss.to_numpy()
+
+    # efficiency: rows for home offence then away offence
+    eff = np.concatenate([100 * g.home_pts.to_numpy() / poss, 100 * g.away_pts.to_numpy() / poss])
+    w = np.concatenate([w_game, w_game])
+    league_eff = float(np.average(eff, weights=w))
+    tm, op = np.concatenate([h, a]), np.concatenate([a, h])
+    hca_col = np.concatenate([side, -side])
+    prior_part = np.array([p_off.get(teams[t], 0.0) + p_dfn.get(teams[o], 0.0) for t, o in zip(tm, op)])
+    m = len(eff)
+    rows = np.arange(m)
+    X = sparse.csr_matrix((np.concatenate([np.ones(m), np.ones(m), hca_col]),
+                           (np.concatenate([rows, rows, rows]), np.concatenate([tm, n + op, np.full(m, 2 * n)]))),
+                          shape=(m, 2 * n + 1))
+    beta = _solve(X, eff - league_eff - prior_part, w, 2 * n, params.alpha)
+    off = {t: p_off.get(t, 0.0) + beta[i] for t, i in idx.items()}
+    dfn = {t: p_dfn.get(t, 0.0) + beta[n + i] for t, i in idx.items()}
+
+    # tempo
+    league_tempo = float(np.average(poss, weights=w_game))
+    k = len(poss)
+    r2 = np.arange(k)
+    Xt = sparse.csr_matrix((np.ones(2 * k), (np.concatenate([r2, r2]), np.concatenate([h, a]))), shape=(k, n))
+    prior_t = np.array([p_tmp.get(teams[x], 0.0) + p_tmp.get(teams[y], 0.0) for x, y in zip(h, a)])
+    bt = _solve(Xt, poss - league_tempo - prior_t, w_game, n, params.alpha)
+    tempo = {t: p_tmp.get(t, 0.0) + bt[i] for t, i in idx.items()}
+    return Ratings(off, dfn, tempo, league_eff, league_tempo, float(beta[2 * n]), asof)
+
+
+def predict(r: Ratings, home: str, away: str, neutral: bool) -> tuple[float, float]:
+    """(home margin, total) in points. A team with no rating counts as league average."""
+    poss = r.league_tempo + r.tempo.get(home, 0.0) + r.tempo.get(away, 0.0)
+    adv = 0.0 if neutral else r.hca
+    h = poss * (r.league_eff + r.off.get(home, 0.0) + r.dfn.get(away, 0.0) + adv) / 100
+    a = poss * (r.league_eff + r.off.get(away, 0.0) + r.dfn.get(home, 0.0) - adv) / 100
+    return h - a, h + a
