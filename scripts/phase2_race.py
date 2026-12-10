@@ -21,7 +21,7 @@ from cbb_predictor.evaluate.probabilities import sigma_for, win_prob  # noqa: E4
 from cbb_predictor.evaluate.ship_rule import ship_decision  # noqa: E402
 from cbb_predictor.models.elo import walk_elo  # noqa: E402
 from cbb_predictor.models.ratings import Params  # noqa: E402
-from cbb_predictor.models.residual import add_features, walk_residual  # noqa: E402
+from cbb_predictor.models.residual import walk_residual  # noqa: E402
 from cbb_predictor.pipeline.chain import returning_by_torvik, run_chain  # noqa: E402
 
 FIRST, TEST0, LAST = 2008, 2015, 2026
@@ -75,7 +75,7 @@ def main(hl: float, al: float, br: float) -> int:
     a = run_chain(games, FIRST, LAST, returning_fn=ret)
     cands = {"A": a, "A-tuned": run_chain(games, FIRST, LAST, Params(half_life_days=hl, alpha=al), br, returning_fn=ret)}
     # B needs one training season, so its own output starts in 2011 (amendment 1).
-    cands["B"] = walk_residual(add_features(a), 2011, LAST)
+    cands["B"] = walk_residual(a, 2011, LAST)
     elo = walk_elo(games, FIRST, LAST)[["game_id", "pred_margin"]]
     cands["C"] = a.drop(columns="pred_margin").merge(elo, on="game_id", how="left")
     if cands["C"].pred_margin.isna().any():
