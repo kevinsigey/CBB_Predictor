@@ -1,0 +1,122 @@
+"""The site snapshot: data/site/cbb.json (contract: docs/phase3-design.md).
+
+Fits the shipped model (ratings.SHIPPED) on the current season's games strictly before `today`, predicts the next two
+game dates, ranks every team, and attaches Kalshi's home moneyline mid where a market exists.
+Run: PYTHONPATH=src python -m cbb_predictor.pipeline.snapshot
+"""
+from __future__ import annotations
+
+import glob
+import gzip
+import json
+from datetime import date, datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+
+from cbb_predictor.config import DATA
+from cbb_predictor.data import teams
+from cbb_predictor.evaluate.probabilities import sigma_for, win_prob
+from cbb_predictor.features.priors import preseason_prior
+from cbb_predictor.models.ratings import SHIPPED, Ratings, fit_ratings, predict
+from cbb_predictor.pipeline.backtest import final_ratings
+from cbb_predictor.pipeline.chain import returning_by_torvik
+
+OUT = DATA / "site" / "cbb.json"
+BASE_REGRESS = 0.3  # shipped with SHIPPED (docs/phase2-eval.md)
+
+
+def _espn(name: str) -> str | None:
+    return teams.by_torvik(name)
+
+
+def season_prior(games: pd.DataFrame, season: int, first: int = 2008, returning_fn=returning_by_torvik) -> Ratings | None:
+    prior = None
+    for s in range(first, season):
+        prior = preseason_prior(final_ratings(s, games, prior, SHIPPED), returning_fn(s + 1), BASE_REGRESS)
+    return prior
+
+
+def kalshi_home_probs(rows: list[dict]) -> dict[tuple[str, str], tuple[float, str]]:
+    """{(game date, team espn id): (YES mid, ticker)} from the latest snapshot of each active moneyline market."""
+    latest: dict[str, dict] = {}
+    for r in rows:
+        if r.get("stat") != "moneyline" or r.get("status") != "active":
+            continue
+        if r["ticker"] not in latest or r["snapshot_ts"] > latest[r["ticker"]]["snapshot_ts"]:
+            latest[r["ticker"]] = r
+    out = {}
+    for t, r in latest.items():
+        if r.get("yes_bid") is None or r.get("yes_ask") is None:
+            continue  # no two-sided quote, no mid
+        espn = teams.by_kalshi(t.rsplit("-", 1)[1])
+        if espn is None:
+            continue
+        d = datetime.strptime(r["event_ticker"].split("-")[1][:7], "%y%b%d").date().isoformat()
+        out[(d, espn)] = ((r["yes_bid"] + r["yes_ask"]) / 2, t)
+    return out
+
+
+def build(games: pd.DataFrame, today: date, prior: Ratings | None, model: dict, kalshi: dict,
+          generated_at: str, n_days: int = 2) -> dict:
+    future = games[games.date >= pd.Timestamp(today)]
+    season = int(future.season.min()) if len(future) else int(games.season.max())
+    g = games[(games.season == season) & games.d1_both]
+    r = fit_ratings(g, today, prior, SHIPPED)
+
+    upcoming = g[(~g.played) & (g.date >= pd.Timestamp(today))]
+    days = sorted(upcoming.date.unique())[:n_days]
+    playing = set(g.home) | set(g.away)  # the prior also carries teams that have since left D-I
+    net = {t: r.off[t] - r.dfn[t] for t in r.off if t in playing}
+    order = sorted(net, key=net.get, reverse=True)
+    rank = {t: i + 1 for i, t in enumerate(order)}
+
+    out_games = []
+    for row in upcoming[upcoming.date.isin(days)].sort_values(["date", "game_id"]).itertuples():
+        m, tot = predict(r, row.home, row.away, row.neutral)
+        p = float(win_prob(m, model["sigma"]))
+        d = row.date.date().isoformat()
+        h_id = _espn(row.home)
+        k = kalshi.get((d, h_id)) if h_id else None
+        out_games.append({"date": d, "home": row.home, "away": row.away, "home_espn_id": h_id,
+                          "away_espn_id": _espn(row.away), "neutral": bool(row.neutral),
+                          "home_rank": rank.get(row.home), "away_rank": rank.get(row.away),
+                          "pred_margin": round(m, 2), "pred_total": round(tot, 1), "home_win_prob": round(p, 4),
+                          "kalshi_home_prob": None if k is None else round(k[0], 4),
+                          "kalshi_ticker": None if k is None else k[1],
+                          "edge": None if k is None else round(p - k[0], 4)})
+
+    played = g[g.played & (g.date < pd.Timestamp(today))]
+    wins = pd.concat([played.home[played.home_pts > played.away_pts], played.away[played.away_pts > played.home_pts]]).value_counts()
+    losses = pd.concat([played.home[played.home_pts < played.away_pts], played.away[played.away_pts < played.home_pts]]).value_counts()
+    rankings = [{"rank": rank[t], "team": t, "espn_id": _espn(t), "net": round(net[t], 2), "off": round(r.off[t], 2),
+                 "dfn": round(r.dfn[t], 2), "tempo": round(r.tempo.get(t, 0.0), 1),
+                 "wins": int(wins.get(t, 0)), "losses": int(losses.get(t, 0))} for t in order]
+    return {"generated_at": generated_at, "asof": today.isoformat(), "model": model, "games": out_games, "rankings": rankings}
+
+
+def main() -> int:
+    from cbb_predictor.data.torvik import fetch_season, load_seasons
+
+    today = datetime.now(ZoneInfo("America/New_York")).date()
+    season = today.year + 1 if today.month >= 7 else today.year
+    fetch_season(season, max_age_hours=6)
+    games = load_seasons(range(2008, season + 1))
+    tuned = pd.concat(pd.read_parquet(p) for p in sorted(glob.glob(str(DATA / "predictions" / "A-tuned" / "raw_*.parquet"))))
+    model = {"name": "A-tuned", "sigma": round(sigma_for(tuned, season, first=2010), 3),
+             "margin_mae_2015_2026": 9.019, "top100_margin_mae": 8.919, "torvik_margin_mae": 8.958}  # docs/phase2-eval.md
+    lines = sorted(glob.glob(str(DATA / "lines" / "kalshi_cbb_lines_*.jsonl.gz")))
+    kalshi = kalshi_home_probs([json.loads(x) for x in gzip.open(lines[-1])]) if lines else {}
+    snap = build(games, today, season_prior(games, season), model, kalshi,
+                 generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    tmp = OUT.with_suffix(".tmp")
+    tmp.write_text(json.dumps(snap, separators=(",", ":")))
+    tmp.replace(OUT)
+    print(f"{OUT}: {len(snap['games'])} games, {len(snap['rankings'])} teams, {sum(g['edge'] is not None for g in snap['games'])} with Kalshi")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
