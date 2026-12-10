@@ -49,5 +49,5 @@ def ship_decision(boot: dict, gap: float, baseline_gap: float, bar: float = MAX_
         metrics_ok = not missing
     else:
         metrics_ok = bool(improved) and not worse
-    return {"auc_ok": auc_ok, "missing": missing, "worse": worse, "improved": improved,
+    return {"auc_ok": auc_ok, "missing": missing, "worse": worse, "improved": improved, "gap_ok": gap_ok,
             "ships": bool(auc_ok and metrics_ok and gap_ok)}

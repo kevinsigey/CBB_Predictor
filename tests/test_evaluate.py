@@ -76,6 +76,16 @@ def test_ship_decision_ships_when_one_improves_and_none_is_worse():
     assert decision["ships"] is True
 
 
+def test_ship_decision_reports_gap_ok():
+    boot = {
+        "win auc": _boot(True, 0.01, 0.05, lower_is_better=False),
+        "win log loss": _boot(True, -0.03, -0.01),
+    }
+    assert ship_decision(boot, gap=0.0591, baseline_gap=0.0591)["gap_ok"] is True
+    assert ship_decision(boot, gap=0.06, baseline_gap=0.06)["gap_ok"] is False
+    assert ship_decision(boot, gap=0.04, baseline_gap=0.05, gap_widened=True)["gap_ok"] is False
+
+
 def test_ship_decision_refuses_when_a_metric_is_significantly_worse():
     boot = {
         "win auc": _boot(True, 0.01, 0.05, lower_is_better=False),
