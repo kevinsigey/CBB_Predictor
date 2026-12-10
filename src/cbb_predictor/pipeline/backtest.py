@@ -5,6 +5,7 @@ Raw output goes to data/predictions/raw_{season}.parquet. Phase 1 has no correct
 from __future__ import annotations
 
 from datetime import timedelta
+from pathlib import Path
 
 import pandas as pd
 
@@ -16,7 +17,12 @@ COLUMNS = ["season", "date", "game_id", "home", "away", "neutral", "pred_margin"
            "tv_margin", "tv_total", "actual_margin", "actual_total", "home_rank", "away_rank"]
 
 
-def walk_season(season: int, games: pd.DataFrame, prior: Ratings | None, params: Params = Params()) -> pd.DataFrame:
+_DEFAULT = object()
+
+
+def walk_season(season: int, games: pd.DataFrame, prior: Ratings | None, params: Params = Params(),
+                out_dir: Path | None | object = _DEFAULT) -> pd.DataFrame:
+    """out_dir: where raw_{season}.parquet goes (default OUT_DIR); None writes nothing."""
     g = games[(games.season == season) & games.d1_both]
     out = []
     for d, day in g.groupby("date", sort=True):
@@ -31,8 +37,10 @@ def walk_season(season: int, games: pd.DataFrame, prior: Ratings | None, params:
                         "actual_margin": row.home_pts - row.away_pts, "actual_total": row.home_pts + row.away_pts,
                         "home_rank": rank.get(row.home), "away_rank": rank.get(row.away)})
     df = pd.DataFrame(out, columns=COLUMNS)
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    df.to_parquet(OUT_DIR / f"raw_{season}.parquet", index=False)
+    out_dir = OUT_DIR if out_dir is _DEFAULT else out_dir
+    if out_dir is not None:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        df.to_parquet(out_dir / f"raw_{season}.parquet", index=False)
     return df
 
 

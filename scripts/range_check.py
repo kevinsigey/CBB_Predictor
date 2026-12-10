@@ -13,23 +13,10 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import pandas as pd  # noqa: E402
 
-from cbb_predictor.data import teams  # noqa: E402
-from cbb_predictor.data.hoopr import fetch_player_box  # noqa: E402
 from cbb_predictor.data.torvik import load_seasons  # noqa: E402
 from cbb_predictor.features.priors import preseason_prior  # noqa: E402
-from cbb_predictor.features.returning import early_roster, returning_minutes  # noqa: E402
 from cbb_predictor.pipeline.backtest import final_ratings, walk_season  # noqa: E402
-
-
-def returning_by_torvik(season: int) -> pd.Series:
-    s = returning_minutes(fetch_player_box(season - 1), early_roster(fetch_player_box(season)))
-    names = {}
-    for espn_id, share in s.items():
-        try:
-            names[teams.by_espn(espn_id)["torvik_name"]] = share
-        except KeyError:
-            pass  # not a current D-I team: the prior uses the base regression
-    return pd.Series(names, dtype=float)
+from cbb_predictor.pipeline.chain import returning_by_torvik  # noqa: E402
 
 
 def mae(x):

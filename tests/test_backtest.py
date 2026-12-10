@@ -52,3 +52,11 @@ def test_ranks_are_from_ratings_at_prediction_time(tmp_path, monkeypatch):
     assert first.home_rank.isna().all()                 # nobody is rated before the first game
     last = out[out.date == pd.Timestamp("2026-11-07")]
     assert set(last.home_rank) | set(last.away_rank) == {1, 2, 3, 4}
+
+
+def test_out_dir_none_writes_nothing_and_a_dir_is_honoured(tmp_path, monkeypatch):
+    monkeypatch.setattr(backtest, "OUT_DIR", tmp_path / "default")
+    walk_season(2027, season(), None, out_dir=None)
+    assert not (tmp_path / "default").exists()
+    walk_season(2027, season(), None, out_dir=tmp_path / "cand")
+    assert (tmp_path / "cand" / "raw_2027.parquet").exists()
