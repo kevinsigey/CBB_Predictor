@@ -11,7 +11,7 @@ import pandas as pd
 
 from cbb_predictor.data import teams
 from cbb_predictor.features.priors import preseason_prior
-from cbb_predictor.models.ratings import Params
+from cbb_predictor.models.ratings import SHIPPED, Params
 from cbb_predictor.pipeline.backtest import final_ratings, walk_season
 
 
@@ -30,7 +30,7 @@ def returning_by_torvik(season: int) -> pd.Series:
     return pd.Series(names, dtype=float)
 
 
-def run_chain(games: pd.DataFrame, first: int, last: int, params: Params = Params(), base_regress: float = 0.4,
+def run_chain(games: pd.DataFrame, first: int, last: int, params: Params = SHIPPED, base_regress: float = 0.3,
               returning_fn: Callable[[int], pd.Series] = returning_by_torvik, out_dir: Path | None = None) -> pd.DataFrame:
     prior, out = None, []
     for season in range(first, last + 1):

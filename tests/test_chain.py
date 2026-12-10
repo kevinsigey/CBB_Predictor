@@ -23,3 +23,12 @@ def test_chain_scores_every_season_and_carries_the_prior(tmp_path):
     day1 = out[(out.season == 2027) & (out.home == "A")].sort_values("date").iloc[0]
     assert day1.pred_margin > 0                # A was strong last season; the prior says so on opening day
     assert (tmp_path / "raw_2027.parquet").exists()
+
+
+def test_chain_defaults_are_the_shipped_phase2_model():
+    import inspect
+
+    from cbb_predictor.models.ratings import SHIPPED, Params
+    sig = inspect.signature(run_chain).parameters
+    assert SHIPPED == Params(half_life_days=90.0, alpha=5.0, hca_alpha=300.0)  # docs/phase2-eval.md: A-tuned ships
+    assert sig["params"].default == SHIPPED and sig["base_regress"].default == 0.3

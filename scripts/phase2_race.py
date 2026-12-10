@@ -72,12 +72,12 @@ def race(base: pd.DataFrame, cand: pd.DataFrame) -> dict:
 def main(hl: float, al: float, br: float) -> int:
     games = load_seasons(range(FIRST, LAST + 1))
     ret = lru_cache(None)(returning_by_torvik)
-    a = run_chain(games, FIRST, LAST, returning_fn=ret)
+    a = run_chain(games, FIRST, LAST, Params(), 0.4, returning_fn=ret)  # baseline A, pinned
     cands = {"A": a, "A-tuned": run_chain(games, FIRST, LAST, Params(half_life_days=hl, alpha=al), br, returning_fn=ret)}
     # B needs one training season, so its own output starts in 2011 (amendment 1).
     cands["B"] = walk_residual(a, 2011, LAST)
-    elo = walk_elo(games, FIRST, LAST)[["game_id", "pred_margin"]]
-    cands["C"] = a.drop(columns="pred_margin").merge(elo, on="game_id", how="left")
+    elo = walk_elo(games, FIRST, LAST)[["season", "game_id", "pred_margin"]]
+    cands["C"] = a.drop(columns="pred_margin").merge(elo, on=["season", "game_id"], how="left")
     if cands["C"].pred_margin.isna().any():
         raise RuntimeError("Elo missed games A predicted")
 
@@ -87,23 +87,24 @@ def main(hl: float, al: float, br: float) -> int:
 
     scored = cands["A"]
     scored = scored[(scored.season >= TEST0) & scored.actual_margin.notna()]
-    keys = scored.game_id
-    top_ids = set(scored[(scored.home_rank <= 100) & (scored.away_rank <= 100)].game_id)
-    view = {k: v.set_index("game_id").loc[keys].reset_index() for k, v in cands.items()}
+    keys = pd.MultiIndex.from_frame(scored[["season", "game_id"]])  # game_id repeats across seasons
+    top = scored[(scored.home_rank <= 100) & (scored.away_rank <= 100)]
+    top_ids = set(zip(top.season, top.game_id))
+    view = {k: v.set_index(["season", "game_id"]).loc[keys].reset_index() for k, v in cands.items()}
 
     tv = view["A"].copy()
     tv["pred_margin"], tv["pred_total"] = tv.tv_margin, tv.tv_total
     tv_mae = float((tv.tv_margin - tv.actual_margin).abs().mean())
     if tv_mae < 6.0:
         raise SystemExit(f"STOP: Torvik pooled margin MAE {tv_mae:.2f} < 6.0, column 54 looks like hindsight")
-    tv = with_probs(tv.dropna(subset=["tv_margin"]), first_sigma=TEST0)
+    tv = with_probs(tv.dropna(subset=["tv_margin"]), first_sigma=TEST0).dropna(subset=["win_prob"])  # 2016+
 
     lines = ["# Phase 2 eval: the candidate race", "",
              "Preregistered in `docs/preregistration-phase2.md`. Test folds 2015-2026 pooled; top100 = both teams ranked "
              "<= 100 by baseline A at prediction time. Bootstrap: one row per game, shared seed, 2,000 resamples.", ""]
     results = {}
     for subset in ("all", "top100"):
-        mask = lambda df: df.game_id.isin(top_ids) if subset == "top100" else pd.Series(True, index=df.index)  # noqa: E731
+        mask = lambda df: pd.Series([k in top_ids for k in zip(df.season, df.game_id)], index=df.index) if subset == "top100" else pd.Series(True, index=df.index)  # noqa: E731
         sub = {k: v[mask(v)].reset_index(drop=True) for k, v in view.items()}
         lines += [f"## Subset: {subset} (n = {len(sub['A'])})", "",
                   "| model | margin MAE | total MAE | win log-loss | Brier | AUC | cal. gap |", "|---|---|---|---|---|---|---|"]
@@ -116,10 +117,10 @@ def main(hl: float, al: float, br: float) -> int:
             lines.append(f"| {k} | {pt['margin mae']:.3f} | {pt['total mae']:.3f} | {pt['win log_loss']:.4f} | "
                          f"{pt['win brier']:.4f} | {pt['win auc']:.4f} | {gap:.4f} |")
         t = tv[mask(tv)]
-        lines.append(f"| Torvik (benchmark) | {(t.tv_margin - t.actual_margin).abs().mean():.3f} | "
+        lines.append(f"| Torvik (benchmark, {t.season.min()}-{t.season.max()} only) | {(t.tv_margin - t.actual_margin).abs().mean():.3f} | "
                      f"{(t.tv_total - t.actual_total).abs().mean():.3f} | "
                      f"{-np.mean(np.log(np.clip(np.where(t.actual_margin > 0, t.win_prob, 1 - t.win_prob), 1e-12, 1))):.4f}"
-                     f" ({t.season.min()}-{t.season.max()}) | | | |")
+                     f" | | | |")
         lines.append("")
         lines += ["| candidate vs A | improved | significantly worse | gap ok | ships |", "|---|---|---|---|---|"]
         for k in ("A-tuned", "B", "C"):
@@ -148,7 +149,7 @@ def main(hl: float, al: float, br: float) -> int:
         verdict = f"**Verdict: {best} ships** (passes the ship rule on both subsets)."
     else:
         verdict = "**Verdict: nothing ships.** Baseline A stays; candidates are docs only, flag off."
-    lines[3:3] = [verdict, ""]
+    lines[2:2] = [verdict, ""]
     (ROOT / "docs" / "phase2-eval.md").write_text("\n".join(lines) + "\n")
     print(verdict)
     return 0
