@@ -63,4 +63,6 @@ Spec: Sports_Predictor `docs/superpowers/specs/2026-12-09-college-basketball-sco
 
 ## Amendments
 
-(none)
+1. 2026-12-10, before any race number was run: B needs at least one training season, so its own walk-forward
+   output starts in 2011 (trained on 2010). B's σ for season s uses its output for 2011..s-1, not 2010..s-1.
+   The Torvik benchmark's σ can only use 2015+ (col 54 starts in 2015), so its log-loss is reported for 2016-2026.
