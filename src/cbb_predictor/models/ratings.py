@@ -24,6 +24,10 @@ class Params:
     hca_alpha: float = 300.0  # pseudo-rows holding home court at the prior's value until enough games say otherwise
 
 
+# Phase 2 race winner (docs/phase2-eval.md): A-tuned. Params() stays the Phase 1 baseline A.
+SHIPPED = Params(half_life_days=90.0, alpha=5.0)
+
+
 @dataclass
 class Ratings:
     off: dict[str, float]
