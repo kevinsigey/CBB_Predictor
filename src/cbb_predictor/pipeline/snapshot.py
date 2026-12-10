@@ -90,9 +90,12 @@ def build(games: pd.DataFrame, today: date, prior: Ratings | None, model: dict, 
     played = g[g.played & (g.date < pd.Timestamp(today))]
     wins = pd.concat([played.home[played.home_pts > played.away_pts], played.away[played.away_pts > played.home_pts]]).value_counts()
     losses = pd.concat([played.home[played.home_pts < played.away_pts], played.away[played.away_pts < played.home_pts]]).value_counts()
-    rankings = [{"rank": rank[t], "team": t, "espn_id": _espn(t), "net": round(net[t], 2), "off": round(r.off[t], 2),
-                 "dfn": round(r.dfn[t], 2), "tempo": round(r.tempo.get(t, 0.0), 1),
-                 "wins": int(wins.get(t, 0)), "losses": int(losses.get(t, 0))} for t in order]
+    rankings = []
+    for t in order:  # absolute points per 100 (league + team term); net from the rounded figures so the row adds up
+        off, dfn = round(r.league_eff + r.off[t], 2), round(r.league_eff + r.dfn[t], 2)
+        rankings.append({"rank": rank[t], "team": t, "espn_id": _espn(t), "net": round(off - dfn, 2), "off": off, "dfn": dfn,
+                         "tempo": round(r.league_tempo + r.tempo.get(t, 0.0), 1),
+                         "wins": int(wins.get(t, 0)), "losses": int(losses.get(t, 0))})
     return {"generated_at": generated_at, "asof": today.isoformat(), "model": model, "games": out_games, "rankings": rankings}
 
 
