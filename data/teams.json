@@ -2361,7 +2361,7 @@
   {
    "espn_id": "23",
    "abbreviation": "SJSU",
-   "location": "San Jos\u00e9 State",
+   "location": "San José State",
    "torvik_name": "San Jose St.",
    "kalshi_codes": [
     "SJSU"
@@ -3310,10 +3310,12 @@
   "GBC",
   "IUSB",
   "JARV",
+  "JUCO",
   "JWRI",
   "KCU",
   "LAVU",
   "LC",
+  "MAC",
   "MHAM",
   "MID",
   "MNTO",
