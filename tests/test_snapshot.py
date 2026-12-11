@@ -73,3 +73,10 @@ def test_rankings_only_list_teams_playing_this_season(monkeypatch):
     out = build(frame(), date(2026, 12, 10), prior, MODEL, {}, generated_at="x")
     assert "Gone St." not in {t["team"] for t in out["rankings"]}
     assert [t["rank"] for t in out["rankings"]] == [1, 2, 3]
+
+
+def test_rankings_show_absolute_per_100_values_not_league_deviations(monkeypatch):
+    monkeypatch.setattr(snapshot, "_espn", lambda name: None)
+    out = build(frame(), date(2026, 12, 10), None, MODEL, {}, generated_at="x")
+    for t in out["rankings"]:
+        assert 80 < t["off"] < 140 and 80 < t["dfn"] < 140 and 50 < t["tempo"] < 90
