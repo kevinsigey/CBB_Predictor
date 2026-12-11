@@ -2,7 +2,7 @@
 # Refit and publish data/site/cbb.json from the main CBB_Predictor checkout on the Mac (Torvik blocks GitHub runners).
 # Installed as a launchd job (scripts/launchd/com.kevinsigey.cbb-snapshot.plist), twice daily.
 set -euo pipefail
-REPO="${CBB_REPO:-$HOME/Documents/Projects.nosync/CBB_Predictor}"
+REPO="${CBB_REPO:-$HOME/cbb-snapshot}"  # not under ~/Documents: macOS blocks launchd jobs there
 cd "$REPO"
 git pull -q --rebase origin main
 PYTHONPATH=src uv run -q --python 3.11 python -m cbb_predictor.pipeline.snapshot
