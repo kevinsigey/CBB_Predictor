@@ -111,3 +111,20 @@ def test_kalshi_title_mids_keep_the_latest_two_sided_quote():
             {"stat": "champion", "status": "active", "ticker": "KXMARMAD-27-DUKE", "snapshot_ts": "2", "yes_bid": 0.2, "yes_ask": 0.22},
             {"stat": "champion", "status": "active", "ticker": "KXMARMAD-27-ZZZZ", "snapshot_ts": "2", "yes_bid": None, "yes_ask": 0.3}]
     assert snapshot.kalshi_title_mids(rows) == {"150": pytest.approx(0.21)}
+
+
+def test_games_carry_what_the_paper_ledger_joins_on(monkeypatch):
+    monkeypatch.setattr(snapshot, "_espn", lambda name: {"Duke": "150", "Kansas": "2305", "UCLA": "26"}.get(name))
+    k = {("2026-12-10", "150"): (0.70, "KXNCAAMBGAME-26DEC10UCLADUKE-DUKE")}
+    tips = {("2026-12-10", frozenset({"150", "26"})): "2026-12-10T19:00Z"}
+    out = build(frame(), date(2026, 12, 10), None, dict(MODEL, total_sigma=17.0), k, generated_at="x", tipoffs=tips)
+    g, other = out["games"][0], out["games"][1]
+    assert g["game_id"] == "2027:DukeUCLA2026-12-10" and g["tip_off"] == "2026-12-10T19:00:00+00:00"
+    assert (g["kalshi_event"], g["home_kalshi"], g["away_kalshi"]) == ("KXNCAAMBGAME-26DEC10UCLADUKE", "DUKE", "UCLA")
+    assert other["tip_off"] is None and other["home_kalshi"] is None
+
+
+def test_kalshi_codes_split_the_event_around_the_home_code():
+    assert snapshot.kalshi_codes("KXNCAAMBGAME-26DEC14ASUORST-ORST") == ("KXNCAAMBGAME-26DEC14ASUORST", "ORST", "ASU")
+    assert snapshot.kalshi_codes("KXNCAAMBGAME-26DEC14ORSTASU-ORST") == ("KXNCAAMBGAME-26DEC14ORSTASU", "ORST", "ASU")
+    assert snapshot.kalshi_codes(None) == (None, None, None)
