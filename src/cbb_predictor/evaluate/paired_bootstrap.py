@@ -173,3 +173,18 @@ def paired_gap_bootstrap(
         "n": int(n),
         "widened": bool(lo > 0),
     }
+
+
+def cluster_bootstrap(loss_base: np.ndarray, loss_cand: np.ndarray, clusters: np.ndarray, *,
+                      n_resamples: int = 10_000, seed: int = DEFAULT_SEED, alpha: float = 0.05) -> dict:
+    """Mean per-row loss difference (base - candidate; positive = candidate better), resampling whole clusters.
+
+    For tournaments the rows of one year share one bracket, so the year is the unit (docs/preregistration-phase4.md).
+    """
+    ids, inv = np.unique(clusters, return_inverse=True)
+    n = np.bincount(inv).astype(float)
+    d_sum = np.bincount(inv, weights=loss_base - loss_cand)
+    draws = np.random.default_rng(seed).integers(0, len(ids), size=(n_resamples, len(ids)))
+    stats = d_sum[draws].sum(1) / n[draws].sum(1)
+    lo, hi = np.quantile(stats, [alpha / 2, 1 - alpha / 2])
+    return {"diff": float(d_sum.sum() / n.sum()), "lo": float(lo), "hi": float(hi), "clusters": int(len(ids))}
