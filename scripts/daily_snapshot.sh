@@ -6,7 +6,7 @@ REPO="${CBB_REPO:-$HOME/cbb-snapshot}"  # not under ~/Documents: macOS blocks la
 cd "$REPO"
 git pull -q --rebase origin main
 PYTHONPATH=src uv run -q --python 3.11 python -m cbb_predictor.pipeline.snapshot
-git add data/site/cbb.json
+git add data/site/cbb.json data/site/cbb_ledger.json
 git diff --cached --quiet && exit 0
 git commit -q -m "snapshot: $(date -u +%Y-%m-%dT%H:%MZ)"
 git pull -q --rebase origin main   # the Kalshi collector also commits to main

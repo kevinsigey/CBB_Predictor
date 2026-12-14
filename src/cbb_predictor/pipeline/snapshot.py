@@ -22,9 +22,11 @@ from cbb_predictor.evaluate.probabilities import sigma_for, win_prob
 from cbb_predictor.features.priors import preseason_prior
 from cbb_predictor.models.ratings import SHIPPED, Ratings, fit_ratings, predict
 from cbb_predictor.pipeline.backtest import final_ratings
+from cbb_predictor.pipeline import ledger
 from cbb_predictor.pipeline.chain import returning_by_torvik
 
 OUT = DATA / "site" / "cbb.json"
+LEDGER = DATA / "site" / "cbb_ledger.json"  # every published pick, graded when final (pipeline/ledger.py)
 BASE_REGRESS = 0.3  # shipped with SHIPPED (docs/phase2-eval.md)
 
 
@@ -203,7 +205,11 @@ def main() -> int:
             print(f"ESPN scoreboard {d}: {e}")
     snap = build(games, today, season_prior(games, season), model, kalshi,
                  generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), tourney=tourney, tipoffs=tipoffs)
+    led = ledger.record(ledger.load(LEDGER), snap["games"], made_at=snap["generated_at"])
+    led = ledger.grade(led, games[games.season == season])
+    snap["results"] = ledger.results_block(led)
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    ledger.save(LEDGER, led)
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(snap, separators=(",", ":")))
     tmp.replace(OUT)
