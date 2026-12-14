@@ -9,7 +9,7 @@ from __future__ import annotations
 import glob
 import gzip
 import json
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -59,6 +59,23 @@ def kalshi_home_probs(rows: list[dict]) -> dict[tuple[str, str], tuple[float, st
     return out
 
 
+def kalshi_codes(ticker: str | None) -> tuple[str | None, str | None, str | None]:
+    """(event ticker, home code, away code) from the home team's moneyline ticker, e.g. ...-26DEC14ASUORST-ORST."""
+    if not ticker:
+        return None, None, None
+    event, home = ticker.rsplit("-", 1)
+    pair = event.split("-", 1)[1][7:]
+    away = pair[len(home):] if pair.startswith(home) else pair[: -len(home)] if pair.endswith(home) else None
+    return (event, home, away) if away else (None, None, None)
+
+
+def tip_off(raw: str | None) -> str | None:
+    """ESPN's start ('2026-12-10T19:00Z') as an aware ISO instant, which the paper ledger requires."""
+    if not raw:
+        return None
+    return datetime.fromisoformat(raw.replace("Z", "+00:00")).astimezone(timezone.utc).isoformat()
+
+
 SELECTION_SUNDAY = date(2027, 3, 14)
 GATE = DATA / "predictions" / "phase4" / "gate.json"
 DRIFT = DATA / "predictions" / "phase4" / "drift_sd.csv"
@@ -101,7 +118,7 @@ def tournament_block(gate: dict, **inp) -> dict | None:
 
 
 def build(games: pd.DataFrame, today: date, prior: Ratings | None, model: dict, kalshi: dict,
-          generated_at: str, n_days: int = 2, tourney: dict | None = None) -> dict:
+          generated_at: str, n_days: int = 2, tourney: dict | None = None, tipoffs: dict | None = None) -> dict:
     future = games[games.date >= pd.Timestamp(today)]
     season = int(future.season.min()) if len(future) else int(games.season.max())
     g = games[(games.season == season) & games.d1_both]
@@ -121,13 +138,17 @@ def build(games: pd.DataFrame, today: date, prior: Ratings | None, model: dict, 
         d = row.date.date().isoformat()
         h_id = _espn(row.home)
         k = kalshi.get((d, h_id)) if h_id else None
-        out_games.append({"date": d, "home": row.home, "away": row.away, "home_espn_id": h_id,
+        event, h_code, a_code = kalshi_codes(None if k is None else k[1])
+        tip = (tipoffs or {}).get((d, frozenset({h_id, _espn(row.away)})))
+        out_games.append({"game_id": f"{season}:{row.game_id}",  # Torvik ids repeat across seasons
+                           "tip_off": tip_off(tip), "date": d, "home": row.home, "away": row.away, "home_espn_id": h_id,
                           "away_espn_id": _espn(row.away), "neutral": bool(row.neutral),
                           "home_rank": rank.get(row.home), "away_rank": rank.get(row.away),
                           "pred_margin": round(m, 2), "pred_total": round(tot, 1), "home_win_prob": round(p, 4),
                           "kalshi_home_prob": None if k is None else round(k[0], 4),
                           "kalshi_ticker": None if k is None else k[1],
-                          "edge": None if k is None else round(p - k[0], 4)})
+                          "edge": None if k is None else round(p - k[0], 4),
+                          "kalshi_event": event, "home_kalshi": h_code, "away_kalshi": a_code})
 
     played = g[g.played & (g.date < pd.Timestamp(today))]
     wins = pd.concat([played.home[played.home_pts > played.away_pts], played.away[played.away_pts > played.home_pts]]).value_counts()
@@ -147,6 +168,7 @@ def build(games: pd.DataFrame, today: date, prior: Ratings | None, model: dict, 
 
 
 def main() -> int:
+    from cbb_predictor.data.espn import get_scoreboard
     from cbb_predictor.data.torvik import conferences, fetch_season, load_seasons
 
     today = datetime.now(ZoneInfo("America/New_York")).date()
@@ -154,7 +176,9 @@ def main() -> int:
     fetch_season(season, max_age_hours=6)
     games = load_seasons(range(2008, season + 1))
     tuned = pd.concat(pd.read_parquet(p) for p in sorted(glob.glob(str(DATA / "predictions" / "A-tuned" / "raw_*.parquet"))))
+    past = tuned[(tuned.season >= 2010) & (tuned.season < season)].dropna(subset=["actual_total"])
     model = {"name": "A-tuned", "sigma": round(sigma_for(tuned, season, first=2010), 3),
+             "total_sigma": round(float((past.actual_total - past.pred_total).std(ddof=1)), 3),
              "margin_mae_2015_2026": 9.019, "top100_margin_mae": 8.919, "torvik_margin_mae": 8.958}  # docs/phase2-eval.md
     lines = sorted(glob.glob(str(DATA / "lines" / "kalshi_cbb_lines_*.jsonl.gz")))
     kalshi = kalshi_home_probs([json.loads(x) for x in gzip.open(lines[-1])]) if lines else {}
@@ -170,8 +194,15 @@ def main() -> int:
         drift = pd.read_csv(DRIFT, index_col=0)["sd"].to_dict()
         tourney = {"gate": gate, "conf": conferences(season), "drift_table": drift, "kalshi_title": title,
                    "scenarios": 200, "sims": 500}
+    tipoffs = {}
+    for d in (today + timedelta(days=i) for i in range(4)):  # covers the two game dates in the slate
+        try:
+            for x in get_scoreboard(d.strftime("%Y%m%d")):
+                tipoffs[(d.isoformat(), frozenset({x["home_id"], x["away_id"]}))] = x["tipoff"]
+        except Exception as e:  # no tip-off times only means the paper ledger skips those games
+            print(f"ESPN scoreboard {d}: {e}")
     snap = build(games, today, season_prior(games, season), model, kalshi,
-                 generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), tourney=tourney)
+                 generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), tourney=tourney, tipoffs=tipoffs)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(snap, separators=(",", ":")))
