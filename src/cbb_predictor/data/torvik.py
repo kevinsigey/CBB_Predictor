@@ -37,14 +37,25 @@ def _current_season(now: pd.Timestamp | None = None) -> int:
 
 
 def fetch_season(year: int, cache_dir: Path = CACHE / "torvik", max_age_hours: float = 20) -> Path:
-    path = Path(cache_dir) / f"{year}_super_sked.csv"
+    return _fetch(URL.format(year=year), Path(cache_dir) / f"{year}_super_sked.csv", year, max_age_hours)
+
+
+def conferences(year: int, cache_dir: Path = CACHE / "torvik", max_age_hours: float = 20) -> dict[str, str]:
+    """{Torvik team name: conference} from Torvik's team results for `year`."""
+    path = _fetch(f"https://barttorvik.com/{year}_team_results.csv", Path(cache_dir) / f"{year}_team_results.csv",
+                  year, max_age_hours)
+    with open(path, newline="", encoding="utf-8") as fh:
+        return {r["team"]: r["conf"] for r in csv.DictReader(fh)}
+
+
+def _fetch(url: str, path: Path, year: int, max_age_hours: float) -> Path:
     fresh = path.exists() and (year < _current_season() or time.time() - path.stat().st_mtime < max_age_hours * 3600)
     if fresh:
         return path
     wait = 1.0 - (time.monotonic() - _last_fetch[0])
     if wait > 0:
         time.sleep(wait)
-    r = requests.get(URL.format(year=year), timeout=60)
+    r = requests.get(url, timeout=60)
     _last_fetch[0] = time.monotonic()
     if r.status_code == 403:  # Torvik refuses some hosts outright (GitHub Actions runners, 2026-12-09)
         raise TorvikBlocked(f"Torvik refused {year} with 403 from this host")

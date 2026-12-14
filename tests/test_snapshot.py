@@ -80,3 +80,34 @@ def test_rankings_show_absolute_per_100_values_not_league_deviations(monkeypatch
     out = build(frame(), date(2026, 12, 10), None, MODEL, {}, generated_at="x")
     for t in out["rankings"]:
         assert 80 < t["off"] < 140 and 80 < t["dfn"] < 140 and 50 < t["tempo"] < 90
+
+
+def test_tournament_is_null_unless_the_backtest_gate_passed(monkeypatch):
+    monkeypatch.setattr(snapshot, "_espn", lambda name: None)
+    out = build(frame(), date(2026, 12, 10), None, MODEL, {}, generated_at="x")
+    assert out["tournament"] is None
+    assert snapshot.tournament_block(gate={"passed": False}, **{}) is None
+
+
+def test_tournament_block_matches_the_site_contract(monkeypatch):
+    monkeypatch.setattr(snapshot, "_espn", lambda name: "1" if name == "C00T00" else None)
+    net = {f"C{c:02d}T{i:02d}": 25.0 - 2.0 * i - 0.6 * c for c in range(20) for i in range(12)}
+    conf = {t: t[:3] for t in net}
+    gate = {"passed": True, "years": 15, "model_logloss": 0.39, "seed_logloss": 0.41}
+    b = snapshot.tournament_block(gate=gate, net=net, tempo={}, league_tempo=68.0, sigma=11.3, conf=conf,
+                                  drift_table={7: 1.0, 91: 3.0}, today=date(2026, 12, 13),
+                                  kalshi_title={"1": 0.2}, generated_at="2026-12-13T20:15:00+00:00", scenarios=10, sims=100)
+    assert b["selection_sunday"] == "2027-03-14" and b["days_to_selection"] == 91 and b["drift_sd"] == 3.0
+    assert b["backtest"] == {"years": 15, "model_logloss": 0.39, "seed_logloss": 0.41}
+    top = b["teams"][0]
+    assert set(top) == {"team", "espn_id", "conf", "p_make", "seed_mode", "p_r32", "p_s16", "p_e8", "p_f4", "p_final",
+                        "p_title", "kalshi_title"}
+    assert top["team"] == "C00T00" and top["kalshi_title"] == 0.2
+    assert all(t["p_make"] >= 0.005 for t in b["teams"])
+
+
+def test_kalshi_title_mids_keep_the_latest_two_sided_quote():
+    rows = [{"stat": "champion", "status": "active", "ticker": "KXMARMAD-27-DUKE", "snapshot_ts": "1", "yes_bid": 0.1, "yes_ask": 0.12},
+            {"stat": "champion", "status": "active", "ticker": "KXMARMAD-27-DUKE", "snapshot_ts": "2", "yes_bid": 0.2, "yes_ask": 0.22},
+            {"stat": "champion", "status": "active", "ticker": "KXMARMAD-27-ZZZZ", "snapshot_ts": "2", "yes_bid": None, "yes_ask": 0.3}]
+    assert snapshot.kalshi_title_mids(rows) == {"150": pytest.approx(0.21)}
