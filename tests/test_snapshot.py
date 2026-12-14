@@ -96,13 +96,14 @@ def test_tournament_block_matches_the_site_contract(monkeypatch):
     gate = {"passed": True, "years": 15, "model_logloss": 0.39, "seed_logloss": 0.41}
     b = snapshot.tournament_block(gate=gate, net=net, tempo={}, league_tempo=68.0, sigma=11.3, conf=conf,
                                   drift_table={7: 1.0, 91: 3.0}, today=date(2026, 12, 13),
-                                  kalshi_title={"1": 0.2}, generated_at="2026-12-13T20:15:00+00:00", scenarios=10, sims=100)
+                                  kalshi_title={"1": (0.2, "KXMARMAD-27-DUKE")}, generated_at="2026-12-13T20:15:00+00:00", scenarios=10, sims=100)
     assert b["selection_sunday"] == "2027-03-14" and b["days_to_selection"] == 91 and b["drift_sd"] == 3.0
     assert b["backtest"] == {"years": 15, "model_logloss": 0.39, "seed_logloss": 0.41}
     top = b["teams"][0]
     assert set(top) == {"team", "espn_id", "conf", "p_make", "seed_mode", "p_r32", "p_s16", "p_e8", "p_f4", "p_final",
-                        "p_title", "kalshi_title"}
-    assert top["team"] == "C00T00" and top["kalshi_title"] == 0.2
+                        "p_title", "kalshi_title", "kalshi_title_ticker"}
+    assert top["team"] == "C00T00" and top["kalshi_title"] == 0.2 and top["kalshi_title_ticker"] == "KXMARMAD-27-DUKE"
+    assert all(t["kalshi_title_ticker"] is None for t in b["teams"][1:])
     assert all(t["p_make"] >= 0.005 for t in b["teams"])
 
 
@@ -110,7 +111,7 @@ def test_kalshi_title_mids_keep_the_latest_two_sided_quote():
     rows = [{"stat": "champion", "status": "active", "ticker": "KXMARMAD-27-DUKE", "snapshot_ts": "1", "yes_bid": 0.1, "yes_ask": 0.12},
             {"stat": "champion", "status": "active", "ticker": "KXMARMAD-27-DUKE", "snapshot_ts": "2", "yes_bid": 0.2, "yes_ask": 0.22},
             {"stat": "champion", "status": "active", "ticker": "KXMARMAD-27-ZZZZ", "snapshot_ts": "2", "yes_bid": None, "yes_ask": 0.3}]
-    assert snapshot.kalshi_title_mids(rows) == {"150": pytest.approx(0.21)}
+    assert snapshot.kalshi_title_mids(rows) == {"150": (pytest.approx(0.21), rows[0]["ticker"])}
 
 
 def test_games_carry_what_the_paper_ledger_joins_on(monkeypatch):

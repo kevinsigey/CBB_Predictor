@@ -81,8 +81,8 @@ GATE = DATA / "predictions" / "phase4" / "gate.json"
 DRIFT = DATA / "predictions" / "phase4" / "drift_sd.csv"
 
 
-def kalshi_title_mids(rows: list[dict]) -> dict[str, float]:
-    """{team espn id: YES mid} from the latest two-sided snapshot of each active KXMARMAD (title) market."""
+def kalshi_title_mids(rows: list[dict]) -> dict[str, tuple[float, str]]:
+    """{team espn id: (YES mid, ticker)} from the latest two-sided snapshot of each active KXMARMAD (title) market."""
     latest: dict[str, dict] = {}
     for r in rows:
         if r.get("stat") == "champion" and r.get("status") == "active" and r["ticker"].startswith("KXMARMAD-"):
@@ -92,7 +92,7 @@ def kalshi_title_mids(rows: list[dict]) -> dict[str, float]:
     for t, r in latest.items():
         espn = teams.by_kalshi(t.rsplit("-", 1)[1])
         if espn and r.get("yes_bid") is not None and r.get("yes_ask") is not None:
-            out[espn] = (r["yes_bid"] + r["yes_ask"]) / 2
+            out[espn] = ((r["yes_bid"] + r["yes_ask"]) / 2, t)
     return out
 
 
@@ -109,9 +109,11 @@ def tournament_block(gate: dict, **inp) -> dict | None:
         if r["p_make"] < 0.005:
             continue
         e = _espn(r["team"])
+        k = inp["kalshi_title"].get(e)
         out.append({"team": r["team"], "espn_id": e, "conf": r["conf"], "p_make": round(r["p_make"], 4),
                     "seed_mode": r["seed_mode"], **{k: round(r[k], 4) for k in ("p_r32", "p_s16", "p_e8", "p_f4", "p_final", "p_title")},
-                    "kalshi_title": None if e not in inp["kalshi_title"] else round(inp["kalshi_title"][e], 4)})
+                    "kalshi_title": None if k is None else round(k[0], 4),
+                    "kalshi_title_ticker": None if k is None else k[1]})  # the paper ledger joins futures on this
     return {"as_of": inp["generated_at"], "selection_sunday": SELECTION_SUNDAY.isoformat(), "days_to_selection": days,
             "scenarios": inp["scenarios"], "sims_per_scenario": inp["sims"], "drift_sd": round(sd, 2),
             "backtest": {k: gate[k] for k in ("years", "model_logloss", "seed_logloss")}, "teams": out}
