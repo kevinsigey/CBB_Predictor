@@ -17,6 +17,13 @@
 Rehearsed on 2026. The field built from region and seed matches the bracket that was played game for game
 (`tests/test_live_bracket.py`), and a full snapshot run with that file published a 68-team `tournament.bracket`.
 
+## During the tournament
+
+Every snapshot fixes the games already played (results from the season's games since Selection Sunday), so
+`tournament.bracket` P(advance) updates round by round. A game counts only once both of its actual participants are
+known, so a regular-season meeting never leaks in. `first_tip` (the earliest tournament game, from ESPN) is the cutoff
+the paper ledger uses for title futures priced from this block.
+
 ## Pool picks (`tournament.bracket.pool`)
 
 Automatic. Each snapshot run reports one of these statuses:
@@ -31,6 +38,4 @@ The method, sizes and simulation counts are the backtested ones (docs/pool-backt
 public picks from ESPN and all three pool sizes in 6 seconds.
 
 Not yet done:
-- Extending the paper ledger's title-future cutoff from Selection Sunday to the tip of the first game, priced from
-  `tournament.bracket`.
 - The site's Bracket view.

@@ -135,3 +135,42 @@ def test_pool_picks_returns_a_valid_bracket_per_pool_size_no_worse_than_chalk():
     assert valid(__import__("numpy").array([idx[t] for t in k["picks"]]))
     assert len(k["picks"]) == 63 and k["champion"] == k["picks"][-1] and len(k["final_four"]) == 4
     assert k["p_win"] >= k["p_win_chalk"] and k["chalk_champion"] == "T00"
+
+
+# --- results as the tournament is played --------------------------------------------------------------------------
+
+def test_played_games_are_fixed_and_the_champion_is_certain_once_the_final_is_in():
+    from cbb_predictor.bracket.live import bracket_probs
+    announced = json.loads((FIX / "field_2026.json").read_text())
+    played = json.loads((FIX / "tourney_2026.json").read_text())
+    won = {frozenset(t for t, _ in r["teams"]): r["winner"] for r in played}
+    champ = played[-1]["winner"]
+    net = {t["team"]: 20.0 - t["seed"] for t in announced["field"]}
+    kw = dict(net=net, tempo={}, league_tempo=68.0, sigma=11.0, sims=500)
+    done = {r["team"]: r for r in bracket_probs(announced["field"], announced["semis"], played=won, **kw)}
+    assert done[champ]["p_title"] == 1.0 and sum(r["p_title"] for r in done.values()) == 1.0
+    opening = {frozenset(t for t, _ in r["teams"]): r["winner"] for r in sorted(played, key=lambda r: r["date"])[:4]}
+    early = {r["team"]: r for r in bracket_probs(announced["field"], announced["semis"], played=opening, **kw)}
+    losers = [t for p, w in opening.items() for t in p if t != w]
+    assert len(opening) == 4 and all(early[t]["p_r64"] == 0 for t in losers)
+    assert all(early[w]["p_r64"] == 1 for w in opening.values())
+
+
+def test_a_result_that_does_not_fit_the_bracket_is_ignored():
+    from cbb_predictor.bracket.live import bracket_probs
+    f = field({})
+    net = {t["team"]: 10.0 for t in f}
+    out = {r["team"]: r for r in bracket_probs(f, SEMIS, played={frozenset({"East1a", "West1a"}): "East1a"},
+                                                net=net, tempo={}, league_tempo=68.0, sigma=11.0, sims=200)}
+    assert 0 < out["West1a"]["p_r32"] < 1  # a regular-season meeting is not a tournament result
+
+
+def test_first_tip_is_the_earliest_tournament_game():
+    from cbb_predictor.data.tourney import first_tip
+    def ev(note, when):
+        return {"date": when, "competitions": [{"notes": [{"headline": note}], "competitors": []}]}
+    events = [ev("NCAA Men's Basketball Championship - West Region - 1st Round", "2027-03-18T16:15Z"),
+              ev("NCAA Men's Basketball Championship - South Region - First Four", "2027-03-16T22:40Z"),
+              ev("NIT - First Round", "2027-03-15T23:00Z")]
+    assert first_tip(events) == "2027-03-16T22:40:00+00:00"
+    assert first_tip([]) is None

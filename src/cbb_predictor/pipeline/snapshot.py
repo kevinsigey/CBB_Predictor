@@ -132,12 +132,13 @@ def announced_bracket(inp: dict) -> dict | None:
         return None
     from cbb_predictor.bracket.live import bracket_probs
     rows = bracket_probs(ann["field"], ann["semis"], net=inp["net"], tempo=inp["tempo"],
-                         league_tempo=inp["league_tempo"], sigma=inp["sigma"])
+                         league_tempo=inp["league_tempo"], sigma=inp["sigma"], played=inp.get("played"))
     title = inp.get("kalshi_title") or {}
     for r in rows:
         k = title.get(_espn(r["team"]))
         r["kalshi_title"], r["kalshi_title_ticker"] = (None, None) if k is None else (round(k[0], 4), k[1])
-    return {"year": ann["year"], "semis": ann["semis"], "teams": rows, "pool": pool_block(inp)}
+    return {"year": ann["year"], "semis": ann["semis"], "first_tip": ann.get("first_tip"), "teams": rows,
+            "pool": pool_block(inp)}
 
 
 def pool_block(inp: dict) -> dict:
