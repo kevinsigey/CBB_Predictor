@@ -118,7 +118,24 @@ def tournament_block(gate: dict, **inp) -> dict | None:
                     "kalshi_title_ticker": None if k is None else k[1]})  # the paper ledger joins futures on this
     return {"as_of": inp["generated_at"], "selection_sunday": SELECTION_SUNDAY.isoformat(), "days_to_selection": days,
             "scenarios": inp["scenarios"], "sims_per_scenario": inp["sims"], "drift_sd": round(sd, 2),
-            "backtest": {k: gate[k] for k in ("years", "model_logloss", "seed_logloss")}, "teams": out}
+            "backtest": {k: gate[k] for k in ("years", "model_logloss", "seed_logloss")}, "teams": out,
+            "bracket": announced_bracket(inp)}
+
+
+def announced_bracket(inp: dict) -> dict | None:
+    """P(reach each round) on the real bracket once data/bracket/<season>.json exists (written on Selection Sunday by
+    `python -m cbb_predictor.pipeline.bracket`), else None."""
+    ann = inp.get("announced")
+    if not ann:
+        return None
+    from cbb_predictor.bracket.live import bracket_probs
+    rows = bracket_probs(ann["field"], ann["semis"], net=inp["net"], tempo=inp["tempo"],
+                         league_tempo=inp["league_tempo"], sigma=inp["sigma"])
+    title = inp.get("kalshi_title") or {}
+    for r in rows:
+        k = title.get(_espn(r["team"]))
+        r["kalshi_title"], r["kalshi_title_ticker"] = (None, None) if k is None else (round(k[0], 4), k[1])
+    return {"year": ann["year"], "semis": ann["semis"], "teams": rows}
 
 
 def build(games: pd.DataFrame, today: date, prior: Ratings | None, model: dict, kalshi: dict,
@@ -198,6 +215,8 @@ def main() -> int:
         drift = pd.read_csv(DRIFT, index_col=0)["sd"].to_dict()
         tourney = {"gate": gate, "conf": conferences(season), "drift_table": drift, "kalshi_title": title,
                    "scenarios": 200, "sims": 500}
+        if (announced := DATA / "bracket" / f"{season}.json").exists():
+            tourney["announced"] = json.loads(announced.read_text())
     tipoffs = {}
     for d in (today + timedelta(days=i) for i in range(4)):  # covers the two game dates in the slate
         try:

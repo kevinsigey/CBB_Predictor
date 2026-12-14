@@ -1,0 +1,355 @@
+{
+"year": 2026,
+"semis": [
+[
+"West",
+"Midwest"
+],
+[
+"East",
+"South"
+]
+],
+"field": [
+{
+"team": "Duke",
+"region": "East",
+"seed": 1
+},
+{
+"team": "Connecticut",
+"region": "East",
+"seed": 2
+},
+{
+"team": "Michigan St.",
+"region": "East",
+"seed": 3
+},
+{
+"team": "Kansas",
+"region": "East",
+"seed": 4
+},
+{
+"team": "St. John's",
+"region": "East",
+"seed": 5
+},
+{
+"team": "Louisville",
+"region": "East",
+"seed": 6
+},
+{
+"team": "UCLA",
+"region": "East",
+"seed": 7
+},
+{
+"team": "Ohio St.",
+"region": "East",
+"seed": 8
+},
+{
+"team": "TCU",
+"region": "East",
+"seed": 9
+},
+{
+"team": "UCF",
+"region": "East",
+"seed": 10
+},
+{
+"team": "South Florida",
+"region": "East",
+"seed": 11
+},
+{
+"team": "Northern Iowa",
+"region": "East",
+"seed": 12
+},
+{
+"team": "Cal Baptist",
+"region": "East",
+"seed": 13
+},
+{
+"team": "North Dakota St.",
+"region": "East",
+"seed": 14
+},
+{
+"team": "Furman",
+"region": "East",
+"seed": 15
+},
+{
+"team": "Siena",
+"region": "East",
+"seed": 16
+},
+{
+"team": "Michigan",
+"region": "Midwest",
+"seed": 1
+},
+{
+"team": "Iowa St.",
+"region": "Midwest",
+"seed": 2
+},
+{
+"team": "Virginia",
+"region": "Midwest",
+"seed": 3
+},
+{
+"team": "Alabama",
+"region": "Midwest",
+"seed": 4
+},
+{
+"team": "Texas Tech",
+"region": "Midwest",
+"seed": 5
+},
+{
+"team": "Tennessee",
+"region": "Midwest",
+"seed": 6
+},
+{
+"team": "Kentucky",
+"region": "Midwest",
+"seed": 7
+},
+{
+"team": "Georgia",
+"region": "Midwest",
+"seed": 8
+},
+{
+"team": "Saint Louis",
+"region": "Midwest",
+"seed": 9
+},
+{
+"team": "Santa Clara",
+"region": "Midwest",
+"seed": 10
+},
+{
+"team": "Miami OH",
+"region": "Midwest",
+"seed": 11
+},
+{
+"team": "SMU",
+"region": "Midwest",
+"seed": 11
+},
+{
+"team": "Akron",
+"region": "Midwest",
+"seed": 12
+},
+{
+"team": "Hofstra",
+"region": "Midwest",
+"seed": 13
+},
+{
+"team": "Wright St.",
+"region": "Midwest",
+"seed": 14
+},
+{
+"team": "Tennessee St.",
+"region": "Midwest",
+"seed": 15
+},
+{
+"team": "Howard",
+"region": "Midwest",
+"seed": 16
+},
+{
+"team": "UMBC",
+"region": "Midwest",
+"seed": 16
+},
+{
+"team": "Florida",
+"region": "South",
+"seed": 1
+},
+{
+"team": "Houston",
+"region": "South",
+"seed": 2
+},
+{
+"team": "Illinois",
+"region": "South",
+"seed": 3
+},
+{
+"team": "Nebraska",
+"region": "South",
+"seed": 4
+},
+{
+"team": "Vanderbilt",
+"region": "South",
+"seed": 5
+},
+{
+"team": "North Carolina",
+"region": "South",
+"seed": 6
+},
+{
+"team": "Saint Mary's",
+"region": "South",
+"seed": 7
+},
+{
+"team": "Clemson",
+"region": "South",
+"seed": 8
+},
+{
+"team": "Iowa",
+"region": "South",
+"seed": 9
+},
+{
+"team": "Texas A&M",
+"region": "South",
+"seed": 10
+},
+{
+"team": "VCU",
+"region": "South",
+"seed": 11
+},
+{
+"team": "McNeese St.",
+"region": "South",
+"seed": 12
+},
+{
+"team": "Troy",
+"region": "South",
+"seed": 13
+},
+{
+"team": "Penn",
+"region": "South",
+"seed": 14
+},
+{
+"team": "Idaho",
+"region": "South",
+"seed": 15
+},
+{
+"team": "Lehigh",
+"region": "South",
+"seed": 16
+},
+{
+"team": "Prairie View A&M",
+"region": "South",
+"seed": 16
+},
+{
+"team": "Arizona",
+"region": "West",
+"seed": 1
+},
+{
+"team": "Purdue",
+"region": "West",
+"seed": 2
+},
+{
+"team": "Gonzaga",
+"region": "West",
+"seed": 3
+},
+{
+"team": "Arkansas",
+"region": "West",
+"seed": 4
+},
+{
+"team": "Wisconsin",
+"region": "West",
+"seed": 5
+},
+{
+"team": "BYU",
+"region": "West",
+"seed": 6
+},
+{
+"team": "Miami FL",
+"region": "West",
+"seed": 7
+},
+{
+"team": "Villanova",
+"region": "West",
+"seed": 8
+},
+{
+"team": "Utah St.",
+"region": "West",
+"seed": 9
+},
+{
+"team": "Missouri",
+"region": "West",
+"seed": 10
+},
+{
+"team": "N.C. State",
+"region": "West",
+"seed": 11
+},
+{
+"team": "Texas",
+"region": "West",
+"seed": 11
+},
+{
+"team": "High Point",
+"region": "West",
+"seed": 12
+},
+{
+"team": "Hawaii",
+"region": "West",
+"seed": 13
+},
+{
+"team": "Kennesaw St.",
+"region": "West",
+"seed": 14
+},
+{
+"team": "Queens",
+"region": "West",
+"seed": 15
+},
+{
+"team": "LIU",
+"region": "West",
+"seed": 16
+}
+]
+}

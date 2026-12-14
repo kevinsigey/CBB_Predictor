@@ -129,3 +129,19 @@ def test_kalshi_codes_split_the_event_around_the_home_code():
     assert snapshot.kalshi_codes("KXNCAAMBGAME-26DEC14ASUORST-ORST") == ("KXNCAAMBGAME-26DEC14ASUORST", "ORST", "ASU")
     assert snapshot.kalshi_codes("KXNCAAMBGAME-26DEC14ORSTASU-ORST") == ("KXNCAAMBGAME-26DEC14ORSTASU", "ORST", "ASU")
     assert snapshot.kalshi_codes(None) == (None, None, None)
+
+
+def test_tournament_block_adds_the_announced_bracket_when_there_is_one(monkeypatch):
+    import json as _json
+    from pathlib import Path
+    monkeypatch.setattr(snapshot, "_espn", lambda name: None)
+    ann = _json.loads((Path(__file__).parent / "fixtures" / "field_2026.json").read_text())
+    net = {t["team"]: 20.0 - t["seed"] for t in ann["field"]} | {f"F{i:03d}": -10.0 - i / 10 for i in range(250)}
+    conf = {t: f"C{i % 30}" for i, t in enumerate(net)}  # the outlook needs a whole league to pick a 76-team field
+    gate = {"passed": True, "years": 15, "model_logloss": 0.39, "seed_logloss": 0.41}
+    kw = dict(gate=gate, net=net, tempo={}, league_tempo=68.0, sigma=11.3, conf=conf, drift_table={7: 1.0},
+              today=date(2027, 3, 14), kalshi_title={}, generated_at="x", scenarios=2, sims=20)
+    assert snapshot.tournament_block(**kw)["bracket"] is None
+    b = snapshot.tournament_block(**kw, announced=ann)["bracket"]
+    assert b["year"] == 2026 and b["semis"] == ann["semis"] and len(b["teams"]) == 68
+    assert sum(t["p_title"] for t in b["teams"]) == pytest.approx(1, abs=0.01)

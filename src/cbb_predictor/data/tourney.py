@@ -57,6 +57,40 @@ def fetch_year(year: int) -> list[dict]:
     return rows
 
 
+def parse_field(events: list[dict], name) -> list[dict]:
+    """[{team, region, seed}] from tournament scoreboard events, played or not: every team in a game whose note names
+    a region. Competitors `name` cannot map (ESPN's placeholder for a winner not yet known) are skipped."""
+    out: dict[str, dict] = {}
+    for e in events:
+        c = e["competitions"][0]
+        note = " ".join(n.get("headline", "") for n in c.get("notes", []))
+        if "MEN'S BASKETBALL CHAMPIONSHIP" not in note.upper():
+            continue
+        region = next((p.removesuffix(" Region").strip() for p in note.split(" - ") if p.strip().endswith("Region")), None)
+        if region is None:
+            continue
+        for t in c["competitors"]:
+            team = name(str(t["team"]["id"]))
+            if team is not None:
+                out.setdefault(team, {"team": team, "region": region, "seed": int(t["curatedRank"]["current"])})
+    return list(out.values())
+
+
+def announced_field(year: int) -> list[dict]:
+    """The bracket as ESPN lists it from Selection Sunday on: opening-round and first-round games, 15-24 March."""
+    events, day = [], date(year, 3, 15)
+    while day <= date(year, 3, 24):
+        events += _fetch_json(f"{BASE}/scoreboard", {"dates": day.strftime("%Y%m%d"), "groups": 100, "limit": 200}).get("events", [])
+        day += timedelta(days=1)
+
+    def name(i: str) -> str | None:
+        try:
+            return OLD_ESPN_IDS.get(i) or teams.by_espn(i)["torvik_name"]
+        except KeyError:
+            return None
+    return parse_field(events, name)
+
+
 def build_bracket(rows: list[dict]) -> tuple[list[dict], dict[str, int], dict[str, int], str]:
     """(engine games with no winners, {team: seed}, {team: highest round played}, champion)."""
     rows = sorted(rows, key=lambda r: (r["date"], r["id"]))
