@@ -14,13 +14,15 @@ from cbb_predictor.data import teams
 from cbb_predictor.data.espn import BASE, _fetch_json
 
 DIR = CACHE / "espn_tourney"
+# ESPN ids of tournament teams no longer in D-I or renumbered -> Torvik name
+OLD_ESPN_IDS = {"6446": "LIU", "42": "Hartford", "2598": "Saint Francis"}
 
 
-def fetch_year(year: int) -> list[dict]:
-    """Every tournament game of `year`, cached: [{id, date, teams: [(torvik name, seed), ...], winner}]."""
-    path = DIR / f"{year}.json"
+def _raw_year(year: int) -> list[dict]:
+    """ESPN's finished tournament games for `year`, cached as fetched: [{id, date, sides: [(espn id, location, seed, won)]}]."""
+    path = DIR / f"{year}_raw.json"
     if path.exists():
-        return [{**r, "teams": [tuple(t) for t in r["teams"]]} for r in json.loads(path.read_text())]
+        return json.loads(path.read_text())
     rows, day = [], date(year, 3, 12)
     while day <= date(year, 4, 10):
         body = _fetch_json(f"{BASE}/scoreboard", {"dates": day.strftime("%Y%m%d"), "groups": 100, "limit": 200})
@@ -29,12 +31,28 @@ def fetch_year(year: int) -> list[dict]:
             notes = " ".join(n.get("headline", "") for n in c.get("notes", [])).upper()
             if "MEN'S BASKETBALL CHAMPIONSHIP" not in notes or c["status"]["type"]["state"] != "post":
                 continue
-            side = [(teams.by_espn(t["team"]["id"])["torvik_name"], int(t["curatedRank"]["current"]), t.get("winner"))
-                    for t in c["competitors"]]
-            rows.append({"id": e["id"], "date": day.isoformat(), "teams": [(n, s) for n, s, _ in side],
-                         "winner": next(n for n, _, w in side if w)})
+            rows.append({"id": e["id"], "date": day.isoformat(),
+                         "sides": [(t["team"]["id"], t["team"].get("location"), int(t["curatedRank"]["current"]),
+                                    bool(t.get("winner"))) for t in c["competitors"]]})
         day += timedelta(days=1)
     DIR.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(rows))
+    return rows
+
+
+def fetch_year(year: int) -> list[dict]:
+    """Every tournament game of `year`: [{id, date, teams: [(torvik name, seed), ...], winner}], cached once mapped."""
+    path = DIR / f"{year}.json"
+    if path.exists():
+        return [{**r, "teams": [tuple(t) for t in r["teams"]]} for r in json.loads(path.read_text())]
+    raw = _raw_year(year)
+    known = {t["espn_id"] for t in teams.load_table()["teams"]}
+    unknown = sorted({(i, loc) for r in raw for i, loc, _, _ in r["sides"] if i not in known and i not in OLD_ESPN_IDS})
+    if unknown:
+        raise KeyError(f"{year}: ESPN ids not in data/teams.json or OLD_ESPN_IDS: {unknown}")
+    name = lambda i: OLD_ESPN_IDS.get(i) or teams.by_espn(i)["torvik_name"]  # noqa: E731
+    rows = [{"id": r["id"], "date": r["date"], "teams": [(name(i), s) for i, _, s, _ in r["sides"]],
+             "winner": next(name(i) for i, _, _, w in r["sides"] if w)} for r in raw]
     path.write_text(json.dumps(rows))
     return rows
 
