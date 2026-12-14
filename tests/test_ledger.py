@@ -63,3 +63,32 @@ def test_a_pick_made_before_the_game_date_in_eastern_time_is_pre_tip_without_a_t
     led = record(led, [game(date="2026-12-11", home="A", away="B", tip=None)], made_at="2026-12-11T05:00:00Z")  # midnight ET
     led = grade(led, played([("2026-12-11", "Duke", "UCLA", 80.0, 70.0), ("2026-12-11", "A", "B", 80.0, 70.0)]))
     assert results_block(led)["pre_tip"]["n"] == 1
+
+
+def test_a_failed_snapshot_write_leaves_the_ledger_as_it_was(tmp_path):
+    import pytest
+    from cbb_predictor.pipeline.snapshot import publish
+    led_path = tmp_path / "cbb_ledger.json"
+    led_path.write_text('{"old": 1}')
+    out = tmp_path / "cbb.json"
+    out.with_suffix(".tmp").mkdir()  # the snapshot temp file cannot be written
+    with pytest.raises(OSError):
+        publish({"games": [], "rankings": []}, {"new": 2}, out=out, ledger_path=led_path)
+    assert led_path.read_text() == '{"old": 1}' and not out.exists()
+
+
+def test_a_failed_first_snapshot_write_leaves_no_ledger(tmp_path):
+    import pytest
+    from cbb_predictor.pipeline.snapshot import publish
+    out = tmp_path / "cbb.json"
+    out.with_suffix(".tmp").mkdir()
+    with pytest.raises(OSError):
+        publish({"games": [], "rankings": []}, {"new": 2}, out=out, ledger_path=tmp_path / "cbb_ledger.json")
+    assert not (tmp_path / "cbb_ledger.json").exists()
+
+
+def test_publish_writes_both(tmp_path):
+    from cbb_predictor.pipeline.snapshot import publish
+    out, led_path = tmp_path / "cbb.json", tmp_path / "cbb_ledger.json"
+    publish({"games": []}, {"k": 1}, out=out, ledger_path=led_path)
+    assert out.read_text() == '{"games":[]}' and led_path.read_text() == '{"k":1}'
