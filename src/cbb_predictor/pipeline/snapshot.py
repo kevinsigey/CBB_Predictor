@@ -185,7 +185,9 @@ def publish(snap: dict, led: dict, out: Path = OUT, ledger_path: Path = LEDGER) 
         if before is None:
             ledger_path.unlink(missing_ok=True)
         else:
-            ledger_path.write_bytes(before)
+            restore = ledger_path.with_suffix(".restore")  # write aside and swap in, so a second fault never truncates it
+            restore.write_bytes(before)
+            restore.replace(ledger_path)
         raise
 
 

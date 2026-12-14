@@ -92,3 +92,23 @@ def test_publish_writes_both(tmp_path):
     out, led_path = tmp_path / "cbb.json", tmp_path / "cbb_ledger.json"
     publish({"games": []}, {"k": 1}, out=out, ledger_path=led_path)
     assert out.read_text() == '{"games":[]}' and led_path.read_text() == '{"k":1}'
+
+
+def test_a_second_fault_during_rollback_never_leaves_a_half_written_ledger(tmp_path, monkeypatch):
+    import json
+    from pathlib import Path
+    import pytest
+    from cbb_predictor.pipeline.snapshot import publish
+    led_path = tmp_path / "cbb_ledger.json"
+    led_path.write_text('{"old": 1}')
+    out = tmp_path / "cbb.json"
+    out.with_suffix(".tmp").mkdir()  # first fault: the snapshot cannot be written
+    real = Path.write_bytes
+
+    def half_then_fail(self, data):  # second fault: the disk fails partway through the restore
+        real(self, data[: len(data) // 2])
+        raise OSError("disk full")
+    monkeypatch.setattr(Path, "write_bytes", half_then_fail)
+    with pytest.raises(OSError):
+        publish({"games": []}, {"new": 2}, out=out, ledger_path=led_path)
+    assert json.loads(led_path.read_text()) in ({"old": 1}, {"new": 2})
