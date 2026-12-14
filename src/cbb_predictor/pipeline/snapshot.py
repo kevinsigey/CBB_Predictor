@@ -111,6 +111,11 @@ def main() -> int:
              "margin_mae_2015_2026": 9.019, "top100_margin_mae": 8.919, "torvik_margin_mae": 8.958}  # docs/phase2-eval.md
     lines = sorted(glob.glob(str(DATA / "lines" / "kalshi_cbb_lines_*.jsonl.gz")))
     kalshi = kalshi_home_probs([json.loads(x) for x in gzip.open(lines[-1])]) if lines else {}
+    if lines:  # a D-I code missing from data/teams.json loses its Kalshi price; say so in the job log
+        codes = {json.loads(x)["ticker"].rsplit("-", 1)[1] for x in gzip.open(lines[-1])
+                 if json.loads(x)["series"] == "KXNCAAMBGAME"}
+        if unmapped := sorted(teams.unmapped_kalshi_codes(codes)):
+            print("unmapped Kalshi codes (add to data/teams.json):", ", ".join(unmapped))
     snap = build(games, today, season_prior(games, season), model, kalshi,
                  generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     OUT.parent.mkdir(parents=True, exist_ok=True)

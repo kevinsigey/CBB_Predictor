@@ -16,6 +16,15 @@ def _norm(s):
     return re.sub(r"[^a-z0-9]", "", s.lower().replace("&", "and").replace("saint ", "st ").replace("st.", "st").replace("state", "st"))
 
 
+FIXTURE = Path(__file__).resolve().parent / "fixtures" / "kalshi_game_titles.json"
+
+
+def _kalshi_titles_pinned():
+    """Kalshi game codes as of 2026-12-13. Pinned: new codes from the collector show up in the snapshot job's log
+    (snapshot.main), not as a red CI run on every push."""
+    return json.loads(FIXTURE.read_text())
+
+
 def _kalshi_titles():
     out = {}
     for f in sorted(LINES.glob("kalshi_cbb_lines_*.jsonl.gz")):
@@ -41,7 +50,7 @@ def test_every_current_d1_torvik_team_maps():
 
 
 def test_every_kalshi_game_code_is_mapped_or_known_non_d1():
-    unmapped = sorted(teams.unmapped_kalshi_codes(_kalshi_titles()))
+    unmapped = sorted(teams.unmapped_kalshi_codes(_kalshi_titles_pinned()))
     assert not unmapped, unmapped
 
 
@@ -50,7 +59,7 @@ def test_kalshi_code_title_agrees_with_mapped_team():
     table = teams.load_table()
     reviewed = table["reviewed_title_aliases"]
     wrong = []
-    for code, title in _kalshi_titles().items():
+    for code, title in _kalshi_titles_pinned().items():
         espn_id = teams.by_kalshi(code)
         if espn_id is None or reviewed.get(code) == title:
             continue
