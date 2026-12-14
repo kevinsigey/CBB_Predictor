@@ -69,7 +69,7 @@ def results_block(ledger: dict, keep: int = 200) -> dict:
         picks.append({"date": p["date"], "home": p["home"], "away": p["away"],
                       "pick": p["home"] if pick_home else p["away"], "prob": round(max(p["home_win_prob"], 1 - p["home_win_prob"]), 4),
                       "home_pts": p["home_pts"], "away_pts": p["away_pts"], "hit": pick_home == home_won,
-                      "made_at": p["made_at"], "pre_tip": _pre_tip(p)})
+                      "made_at": p["made_at"], "tip_off": p.get("tip_off"), "pre_tip": _pre_tip(p)})
         errs.append(abs(p["pred_margin"] - (p["home_pts"] - p["away_pts"])))
         if p.get("kalshi_home_prob") is not None:
             y = float(home_won)

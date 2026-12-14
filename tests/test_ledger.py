@@ -40,6 +40,7 @@ def test_results_count_every_pick_and_mark_the_pre_tip_subset():
     assert out["vs_market"] == {"n": 1, "model_brier": round(0.3 ** 2, 4), "market_brier": round(0.4 ** 2, 4)}
     first = out["picks"][0]
     assert first["pick"] == "Duke" and first["hit"] is True and first["pre_tip"] is True
+    assert first["tip_off"] == "2026-12-11T00:00:00Z"
 
 
 def test_picks_are_newest_first_and_capped():
