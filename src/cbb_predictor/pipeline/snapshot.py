@@ -171,6 +171,24 @@ def build(games: pd.DataFrame, today: date, prior: Ratings | None, model: dict, 
             "rankings": rankings, "tournament": tournament}
 
 
+def publish(snap: dict, led: dict, out: Path = OUT, ledger_path: Path = LEDGER) -> None:
+    """Write the ledger and the snapshot together: if the snapshot fails, the ledger goes back to what it was,
+    so it never holds a pick that was not published."""
+    before = ledger_path.read_bytes() if ledger_path.exists() else None
+    out.parent.mkdir(parents=True, exist_ok=True)
+    ledger.save(ledger_path, led)
+    try:
+        tmp = out.with_suffix(".tmp")
+        tmp.write_text(json.dumps(snap, separators=(",", ":")))
+        tmp.replace(out)
+    except BaseException:
+        if before is None:
+            ledger_path.unlink(missing_ok=True)
+        else:
+            ledger_path.write_bytes(before)
+        raise
+
+
 def main() -> int:
     from cbb_predictor.data.espn import get_scoreboard
     from cbb_predictor.data.torvik import conferences, fetch_season, load_seasons
@@ -210,11 +228,7 @@ def main() -> int:
     led = ledger.record(ledger.load(LEDGER), snap["games"], made_at=snap["generated_at"])
     led = ledger.grade(led, games[games.season == season])
     snap["results"] = ledger.results_block(led)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    ledger.save(LEDGER, led)
-    tmp = OUT.with_suffix(".tmp")
-    tmp.write_text(json.dumps(snap, separators=(",", ":")))
-    tmp.replace(OUT)
+    publish(snap, led)
     print(f"{OUT}: {len(snap['games'])} games, {len(snap['rankings'])} teams, {sum(g['edge'] is not None for g in snap['games'])} with Kalshi")
     return 0
 
