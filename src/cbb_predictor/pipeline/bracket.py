@@ -22,12 +22,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--semis", required=True, help="region pairs, e.g. East-West,South-Midwest")
     args = ap.parse_args(argv)
     semis = [pair.split("-") for pair in args.semis.split(",")]
-    field = sorted(announced_field(args.year), key=lambda t: (t["region"], t["seed"], t["team"]))
+    got = announced_field(args.year)
+    field = sorted(got["field"], key=lambda t: (t["region"], t["seed"], t["team"]))
     games = bracket_from_field(field, semis)  # raises on a malformed field: nothing is written
     out = DATA / "bracket" / f"{args.year}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"year": args.year, "semis": semis, "field": field}, indent=0))
-    print(f"{out}: {len(field)} teams, {sum(g['round'] == 0 for g in games)} opening-round games")
+    out.write_text(json.dumps({"year": args.year, "semis": semis, "first_tip": got["first_tip"], "field": field}, indent=0))
+    print(f"{out}: {len(field)} teams, {sum(g['round'] == 0 for g in games)} opening-round games, first tip {got['first_tip']}")
     return 0
 
 

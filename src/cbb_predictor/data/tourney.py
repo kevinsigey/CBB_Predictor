@@ -76,8 +76,17 @@ def parse_field(events: list[dict], name) -> list[dict]:
     return list(out.values())
 
 
-def announced_field(year: int) -> list[dict]:
-    """The bracket as ESPN lists it from Selection Sunday on: opening-round and first-round games, 15-24 March."""
+def first_tip(events: list[dict]) -> str | None:
+    """The earliest tournament game's start, as an aware UTC ISO time (the cutoff for pre-tournament prices)."""
+    from datetime import datetime, timezone
+    tips = [datetime.fromisoformat(e["date"].replace("Z", "+00:00")).astimezone(timezone.utc) for e in events
+            if "MEN'S BASKETBALL CHAMPIONSHIP" in " ".join(n.get("headline", "") for n in
+                                                          e["competitions"][0].get("notes", [])).upper()]
+    return min(tips).isoformat() if tips else None
+
+
+def announced_field(year: int) -> dict:
+    """{"field", "first_tip"}: the bracket as ESPN lists it from Selection Sunday on (games 15-24 March)."""
     events, day = [], date(year, 3, 15)
     while day <= date(year, 3, 24):
         events += _fetch_json(f"{BASE}/scoreboard", {"dates": day.strftime("%Y%m%d"), "groups": 100, "limit": 200}).get("events", [])
@@ -88,7 +97,7 @@ def announced_field(year: int) -> list[dict]:
             return OLD_ESPN_IDS.get(i) or teams.by_espn(i)["torvik_name"]
         except KeyError:
             return None
-    return parse_field(events, name)
+    return {"field": parse_field(events, name), "first_tip": first_tip(events)}
 
 
 def build_bracket(rows: list[dict]) -> tuple[list[dict], dict[str, int], dict[str, int], str]:

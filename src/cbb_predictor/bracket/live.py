@@ -55,8 +55,22 @@ def leaf_sets(games: list[dict]) -> dict[str, set[str]]:
 ROUND_KEYS = ["p_r64", "p_r32", "p_s16", "p_e8", "p_f4", "p_final"]  # P(plays in engine round 1..6)
 
 
+def apply_results(games: list[dict], played: dict[frozenset, str]) -> list[dict]:
+    """Fix the winner of every bracket game already played. A game counts only when both of its actual participants
+    are known (earlier rounds decided) and that pair has a result: so a regular-season meeting never leaks in."""
+    who: dict[str, str] = {}  # game id -> its winner, once fixed
+    out = []
+    for g in sorted(games, key=lambda g: g["round"]):
+        sides = [who.get(s[2:]) if s.startswith("W:") else s for s in (g["a"], g["b"])]
+        g = dict(g)
+        if None not in sides and (w := played.get(frozenset(sides))) in sides:
+            g["winner"] = who[g["id"]] = w
+        out.append(g)
+    return out
+
+
 def bracket_probs(field: list[dict], semis: list[list[str]], *, net: dict, tempo: dict, league_tempo: float,
-                  sigma: float, sims: int = 20_000) -> list[dict]:
+                  sigma: float, sims: int = 20_000, played: dict[frozenset, str] | None = None) -> list[dict]:
     """Each team's P(reaching every round) on the announced bracket, from the shipped model's neutral-site P(win).
 
     Point ratings, no drift: by Selection Sunday the tournament is days away (docs/phase4-backtest.md does the same).
@@ -64,7 +78,7 @@ def bracket_probs(field: list[dict], semis: list[list[str]], *, net: dict, tempo
     from cbb_predictor.bracket.engine import simulate_bracket
     from cbb_predictor.bracket.field import _p
 
-    sim = simulate_bracket(bracket_from_field(field, semis),
+    sim = simulate_bracket(apply_results(bracket_from_field(field, semis), played or {}),
                            lambda a, b, s, d: _p(net, tempo, league_tempo, sigma, a, b), sims, seed=0)
     out = []
     for t in field:
