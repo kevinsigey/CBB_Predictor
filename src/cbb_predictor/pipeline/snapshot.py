@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
+from cbb_predictor.bracket.outlook import drift_for, outlook
 from cbb_predictor.config import DATA
 from cbb_predictor.data import teams
 from cbb_predictor.evaluate.probabilities import sigma_for, win_prob
@@ -58,8 +59,49 @@ def kalshi_home_probs(rows: list[dict]) -> dict[tuple[str, str], tuple[float, st
     return out
 
 
+SELECTION_SUNDAY = date(2027, 3, 14)
+GATE = DATA / "predictions" / "phase4" / "gate.json"
+DRIFT = DATA / "predictions" / "phase4" / "drift_sd.csv"
+
+
+def kalshi_title_mids(rows: list[dict]) -> dict[str, float]:
+    """{team espn id: YES mid} from the latest two-sided snapshot of each active KXMARMAD (title) market."""
+    latest: dict[str, dict] = {}
+    for r in rows:
+        if r.get("stat") == "champion" and r.get("status") == "active" and r["ticker"].startswith("KXMARMAD-"):
+            if r["ticker"] not in latest or r["snapshot_ts"] > latest[r["ticker"]]["snapshot_ts"]:
+                latest[r["ticker"]] = r
+    out = {}
+    for t, r in latest.items():
+        espn = teams.by_kalshi(t.rsplit("-", 1)[1])
+        if espn and r.get("yes_bid") is not None and r.get("yes_ask") is not None:
+            out[espn] = (r["yes_bid"] + r["yes_ask"]) / 2
+    return out
+
+
+def tournament_block(gate: dict, **inp) -> dict | None:
+    """The site's `tournament` object, or None until the Phase 4 backtest gate passed (docs/phase4-backtest.md)."""
+    if not gate.get("passed"):
+        return None
+    days = (SELECTION_SUNDAY - inp["today"]).days
+    sd = drift_for(inp["drift_table"], days)
+    rows = outlook(inp["net"], inp["tempo"], inp["conf"], league_tempo=inp["league_tempo"], sigma=inp["sigma"],
+                   drift_sd=sd, scenarios=inp["scenarios"], sims=inp["sims"])
+    out = []
+    for r in rows:
+        if r["p_make"] < 0.005:
+            continue
+        e = _espn(r["team"])
+        out.append({"team": r["team"], "espn_id": e, "conf": r["conf"], "p_make": round(r["p_make"], 4),
+                    "seed_mode": r["seed_mode"], **{k: round(r[k], 4) for k in ("p_r32", "p_s16", "p_e8", "p_f4", "p_final", "p_title")},
+                    "kalshi_title": None if e not in inp["kalshi_title"] else round(inp["kalshi_title"][e], 4)})
+    return {"as_of": inp["generated_at"], "selection_sunday": SELECTION_SUNDAY.isoformat(), "days_to_selection": days,
+            "scenarios": inp["scenarios"], "sims_per_scenario": inp["sims"], "drift_sd": round(sd, 2),
+            "backtest": {k: gate[k] for k in ("years", "model_logloss", "seed_logloss")}, "teams": out}
+
+
 def build(games: pd.DataFrame, today: date, prior: Ratings | None, model: dict, kalshi: dict,
-          generated_at: str, n_days: int = 2) -> dict:
+          generated_at: str, n_days: int = 2, tourney: dict | None = None) -> dict:
     future = games[games.date >= pd.Timestamp(today)]
     season = int(future.season.min()) if len(future) else int(games.season.max())
     g = games[(games.season == season) & games.d1_both]
@@ -96,11 +138,16 @@ def build(games: pd.DataFrame, today: date, prior: Ratings | None, model: dict, 
         rankings.append({"rank": rank[t], "team": t, "espn_id": _espn(t), "net": round(off - dfn, 2), "off": off, "dfn": dfn,
                          "tempo": round(r.league_tempo + r.tempo.get(t, 0.0), 1),
                          "wins": int(wins.get(t, 0)), "losses": int(losses.get(t, 0))})
-    return {"generated_at": generated_at, "asof": today.isoformat(), "model": model, "games": out_games, "rankings": rankings}
+    tournament = None
+    if tourney:  # inputs from main(); the block itself returns None while the gate has not passed
+        tournament = tournament_block(net=net, tempo={t: r.tempo.get(t, 0.0) for t in net}, league_tempo=r.league_tempo,
+                                      sigma=model["sigma"], today=today, generated_at=generated_at, **tourney)
+    return {"generated_at": generated_at, "asof": today.isoformat(), "model": model, "games": out_games,
+            "rankings": rankings, "tournament": tournament}
 
 
 def main() -> int:
-    from cbb_predictor.data.torvik import fetch_season, load_seasons
+    from cbb_predictor.data.torvik import conferences, fetch_season, load_seasons
 
     today = datetime.now(ZoneInfo("America/New_York")).date()
     season = today.year + 1 if today.month >= 7 else today.year
@@ -116,8 +163,15 @@ def main() -> int:
                  if json.loads(x)["series"] == "KXNCAAMBGAME"}
         if unmapped := sorted(teams.unmapped_kalshi_codes(codes)):
             print("unmapped Kalshi codes (add to data/teams.json):", ", ".join(unmapped))
+    tourney = None
+    if GATE.exists():
+        gate = json.loads(GATE.read_text())
+        title = kalshi_title_mids([json.loads(x) for x in gzip.open(lines[-1])]) if lines else {}
+        drift = pd.read_csv(DRIFT, index_col=0)["sd"].to_dict()
+        tourney = {"gate": gate, "conf": conferences(season), "drift_table": drift, "kalshi_title": title,
+                   "scenarios": 200, "sims": 500}
     snap = build(games, today, season_prior(games, season), model, kalshi,
-                 generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+                 generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), tourney=tourney)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(snap, separators=(",", ":")))
