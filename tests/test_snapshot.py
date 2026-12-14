@@ -145,3 +145,29 @@ def test_tournament_block_adds_the_announced_bracket_when_there_is_one(monkeypat
     b = snapshot.tournament_block(**kw, announced=ann)["bracket"]
     assert b["year"] == 2026 and b["semis"] == ann["semis"] and len(b["teams"]) == 68
     assert sum(t["p_title"] for t in b["teams"]) == pytest.approx(1, abs=0.01)
+
+
+def test_pool_waits_runs_and_freezes(monkeypatch, tmp_path):
+    import json as _json
+    from pathlib import Path
+    ann = _json.loads((Path(__file__).parent / "fixtures" / "field_2026.json").read_text())
+    played = [{**r, "teams": [tuple(t) for t in r["teams"]]}
+              for r in _json.loads((Path(__file__).parent / "fixtures" / "tourney_2026.json").read_text())]
+    won = {frozenset(t for t, _ in r["teams"]): r["winner"] for r in played}
+    opening = {p: w for p, w in won.items() if any(p == q for q in snapshot.opening_pairs(ann["field"]))}
+    calls = []
+    monkeypatch.setattr(snapshot, "live_shares", lambda year, field: {t: [0.5] * 6 for t in field})
+    monkeypatch.setattr(snapshot, "pool_picks", lambda order, **kw: calls.append(order) or {"10": {"champion": order[0]}})
+    inp = {"announced": ann, "net": {}, "tempo": {}, "league_tempo": 68.0, "sigma": 11.0, "pool_file": tmp_path / "pool.json"}
+
+    assert snapshot.pool_block({**inp, "played": {}})["status"] == "waiting_for_opening_round"
+    ok = snapshot.pool_block({**inp, "played": opening})
+    assert ok["status"] == "ok" and ok["sizes"]["10"]["champion"] and len(calls) == 1
+    started = dict(opening) | {p: w for p, w in won.items() if p not in opening}
+    frozen = snapshot.pool_block({**inp, "played": started})
+    assert frozen["status"] == "locked" and frozen["sizes"] == ok["sizes"] and len(calls) == 1
+
+    monkeypatch.setattr(snapshot, "live_shares", lambda year, field: (_ for _ in ()).throw(ValueError("incomplete")))
+    (tmp_path / "pool.json").unlink()
+    none = snapshot.pool_block({**inp, "played": opening})
+    assert none["status"] == "no_public_picks" and "incomplete" in none["detail"]

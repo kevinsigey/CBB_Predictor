@@ -94,3 +94,44 @@ def test_bracket_probs_sum_to_the_bracket_and_favour_the_best_team():
     assert 0 < by["East16a"]["p_r64"] < 1 and by["East1a"]["p_r64"] == 1
     assert (by["East1a"]["region"], by["East1a"]["seed"]) == ("East", 1)
     assert set(by["East1a"]) == {"team", "region", "seed", "p_r64", "p_r32", "p_s16", "p_e8", "p_f4", "p_final", "p_title"}
+
+
+# --- the 64-team order for the pool optimiser -----------------------------------------------------------------------
+
+def groups(order: list[str]) -> list[set]:
+    return [frozenset(order[i:i + 2 ** k]) for k in range(1, 7) for i in range(0, 64, 2 ** k)]
+
+
+def test_order64_waits_for_every_opening_game():
+    from cbb_predictor.bracket.live import opening_pairs, order64
+    f = field({("East", 16): 1, ("West", 11): 1})
+    pairs = opening_pairs(f)
+    assert sorted(sorted(p) for p in pairs) == [["East16a", "East16b"], ["West11a", "West11b"]]
+    assert order64(f, SEMIS, {pairs[0]: sorted(pairs[0])[0]}) is None
+    order = order64(f, SEMIS, {p: sorted(p)[0] for p in pairs})
+    assert len(set(order)) == 64 and "East16a" in order and "East16b" not in order
+
+
+def test_2026_order_matches_the_bracket_that_was_played():
+    from cbb_predictor.bracket.live import opening_pairs, order64
+    from cbb_predictor.bracket.pool import order64 as played_order
+    announced = json.loads((FIX / "field_2026.json").read_text())
+    played = [{**r, "teams": [tuple(t) for t in r["teams"]]} for r in json.loads((FIX / "tourney_2026.json").read_text())]
+    won = {frozenset(t for t, _ in r["teams"]): r["winner"] for r in played}
+    order = order64(announced["field"], announced["semis"], {p: won[p] for p in opening_pairs(announced["field"])})
+    assert set(groups(order)) == set(groups(played_order(played)))
+
+
+def test_pool_picks_returns_a_valid_bracket_per_pool_size_no_worse_than_chalk():
+    from cbb_predictor.bracket.live import pool_picks
+    from cbb_predictor.bracket.pool import valid
+    order = [f"T{i:02d}" for i in range(64)]
+    net = {t: 20.0 - (i % 16) for i, t in enumerate(order)}
+    net["T00"] = 30.0
+    public = {t: [0.5] * 6 for t in order}  # a public that picks at random
+    out = pool_picks(order, net=net, tempo={}, league_tempo=68.0, sigma=11.0, public=public, sizes=[10], n=300, m=300)
+    k = out["10"]
+    idx = {t: i for i, t in enumerate(order)}
+    assert valid(__import__("numpy").array([idx[t] for t in k["picks"]]))
+    assert len(k["picks"]) == 63 and k["champion"] == k["picks"][-1] and len(k["final_four"]) == 4
+    assert k["p_win"] >= k["p_win_chalk"] and k["chalk_champion"] == "T00"

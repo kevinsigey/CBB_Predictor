@@ -17,9 +17,20 @@
 Rehearsed on 2026. The field built from region and seed matches the bracket that was played game for game
 (`tests/test_live_bracket.py`), and a full snapshot run with that file published a 68-team `tournament.bracket`.
 
+## Pool picks (`tournament.bracket.pool`)
+
+Automatic. Each snapshot run reports one of these statuses:
+- `waiting_for_opening_round` (with `opening_games_left`) until every opening-round game is in the results;
+- `no_public_picks` (with `detail`) while ESPN's challenge has no shares for all 64;
+- `ok`: the optimised bracket for pools of 10, 50 and 1000 (`picks`, `champion`, `final_four`, P(win) against model
+  chalk), rerun each snapshot as the public's picks move;
+- `locked`: once a round-of-64 game is played, the last run, kept in `data/bracket/2027_pool.json` and committed by
+  the snapshot job.
+
+The method, sizes and simulation counts are the backtested ones (docs/pool-backtest.md). Rehearsed on 2026: fresh
+public picks from ESPN and all three pool sizes in 6 seconds.
+
 Not yet done:
-- The pool optimiser on the 2027 bracket. It runs on the 64 teams left after the opening round, with ESPN's public
-  picks.
 - Extending the paper ledger's title-future cutoff from Selection Sunday to the tip of the first game, priced from
   `tournament.bracket`.
 - The site's Bracket view.

@@ -15,9 +15,11 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
+from cbb_predictor.bracket.live import opening_pairs, order64, pool_picks
 from cbb_predictor.bracket.outlook import drift_for, outlook
 from cbb_predictor.config import DATA
 from cbb_predictor.data import teams
+from cbb_predictor.data.picks import live_shares
 from cbb_predictor.evaluate.probabilities import sigma_for, win_prob
 from cbb_predictor.features.priors import preseason_prior
 from cbb_predictor.models.ratings import SHIPPED, Ratings, fit_ratings, predict
@@ -135,7 +137,32 @@ def announced_bracket(inp: dict) -> dict | None:
     for r in rows:
         k = title.get(_espn(r["team"]))
         r["kalshi_title"], r["kalshi_title_ticker"] = (None, None) if k is None else (round(k[0], 4), k[1])
-    return {"year": ann["year"], "semis": ann["semis"], "teams": rows}
+    return {"year": ann["year"], "semis": ann["semis"], "teams": rows, "pool": pool_block(inp)}
+
+
+def pool_block(inp: dict) -> dict:
+    """The pool optimiser on the real bracket. It needs the 64 (every opening-round game played) and ESPN's public
+    picks; it reruns on each snapshot until the first round-of-64 game is played, then the last run stands (locked)."""
+    ann, played = inp["announced"], inp.get("played") or {}
+    order = order64(ann["field"], ann["semis"], played)
+    if order is None:
+        left = sum(p not in played for p in opening_pairs(ann["field"]))
+        return {"status": "waiting_for_opening_round", "opening_games_left": left}
+    path = Path(inp["pool_file"])
+    started = any(frozenset(order[i:i + 2]) in played for i in range(0, 64, 2))
+    if started and path.exists():
+        return {**json.loads(path.read_text()), "status": "locked"}
+    seeds = {t["team"]: int(t["seed"]) for t in ann["field"]}
+    try:
+        public = live_shares(ann["year"], {t: seeds[t] for t in order})
+    except Exception as e:  # ESPN's challenge not open yet, or a team we cannot map: say so, publish no picks
+        return {"status": "no_public_picks", "detail": str(e)[:200]}
+    out = {"as_of": inp.get("generated_at"), "order": order,
+           "sizes": pool_picks(order, net=inp["net"], tempo=inp["tempo"], league_tempo=inp["league_tempo"],
+                               sigma=inp["sigma"], public=public)}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out))
+    return {**out, "status": "locked" if started else "ok"}
 
 
 def build(games: pd.DataFrame, today: date, prior: Ratings | None, model: dict, kalshi: dict,
@@ -235,6 +262,10 @@ def main() -> int:
                    "scenarios": 200, "sims": 500}
         if (announced := DATA / "bracket" / f"{season}.json").exists():
             tourney["announced"] = json.loads(announced.read_text())
+            tourney["pool_file"] = DATA / "bracket" / f"{season}_pool.json"
+            done = games[(games.season == season) & games.played & (games.date >= pd.Timestamp(SELECTION_SUNDAY))]
+            tourney["played"] = {frozenset((g.home, g.away)): (g.home if g.home_pts > g.away_pts else g.away)
+                                 for g in done.itertuples()}
     tipoffs = {}
     for d in (today + timedelta(days=i) for i in range(4)):  # covers the two game dates in the slate
         try:
