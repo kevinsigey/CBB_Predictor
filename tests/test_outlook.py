@@ -31,3 +31,14 @@ def test_drift_interpolates_and_clamps():
     table = {7: 1.0, 14: 2.0, 21: 3.0}
     assert drift_for(table, 10.5) == pytest.approx(1.5)
     assert drift_for(table, 400) == 3.0 and drift_for(table, 0) == 0.0
+
+
+def test_shrink_toward_pack_cuts_the_leaders_title_chance():
+    net, conf = league()
+    net["C00T00"] = 40.0
+    kw = dict(league_tempo=68.0, sigma=11.3, drift_sd=0.0, scenarios=10, sims=300, seed=2)
+    flat = {t["team"]: t for t in outlook(net, {t: 0.0 for t in net}, conf, **kw)}
+    same = {t["team"]: t for t in outlook(net, {t: 0.0 for t in net}, conf, a=0.0, b=1.0, **kw)}
+    shrunk = {t["team"]: t for t in outlook(net, {t: 0.0 for t in net}, conf, a=0.0, b=0.6, **kw)}
+    assert same["C00T00"]["p_title"] == flat["C00T00"]["p_title"]
+    assert shrunk["C00T00"]["p_title"] < flat["C00T00"]["p_title"]

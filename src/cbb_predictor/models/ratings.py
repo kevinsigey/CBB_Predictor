@@ -22,6 +22,7 @@ class Params:
     half_life_days: float = 45.0
     alpha: float = 10.0
     hca_alpha: float = 300.0  # pseudo-rows holding home court at the prior's value until enough games say otherwise
+    margin_cap: float | None = None  # cap |home - away| points per 100 poss per game, total kept (prereg blowout-cap)
 
 
 # Phase 2 race winner (docs/phase2-eval.md): A-tuned. Params() stays the Phase 1 baseline A.
@@ -74,7 +75,11 @@ def fit_ratings(games: pd.DataFrame, asof: date, prior: Ratings | None, params: 
     poss = g.poss.to_numpy()
 
     # efficiency: rows for home offence then away offence
-    eff = np.concatenate([100 * g.home_pts.to_numpy() / poss, 100 * g.away_pts.to_numpy() / poss])
+    e_h, e_a = 100 * g.home_pts.to_numpy() / poss, 100 * g.away_pts.to_numpy() / poss
+    if params.margin_cap is not None:
+        mid, half = (e_h + e_a) / 2, np.clip(e_h - e_a, -params.margin_cap, params.margin_cap) / 2
+        e_h, e_a = mid + half, mid - half
+    eff = np.concatenate([e_h, e_a])
     w = np.concatenate([w_game, w_game])
     league_eff = float(np.average(eff, weights=w))
     tm, op = np.concatenate([h, a]), np.concatenate([a, h])

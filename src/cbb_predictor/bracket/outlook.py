@@ -23,13 +23,15 @@ def drift_for(table: dict[int, float], days: float) -> float:
 
 
 def outlook(net: dict, tempo: dict, conf: dict, *, league_tempo: float, sigma: float, drift_sd: float,
-            scenarios: int = 200, sims: int = 500, seed: int = 20261210) -> list[dict]:
+            scenarios: int = 200, sims: int = 500, seed: int = 20261210, a: float = 0.0, b: float = 1.0) -> list[dict]:
+    """End rating = a + b * net + Normal(0, drift_sd). a=0, b=1 is the shipped symmetric drift; b < 1 pulls
+    teams toward the pack (docs/preregistration-outlook-regression.md)."""
     rng = np.random.default_rng(seed)
     teams = [t for t in net if t in conf]
     make, seeds = Counter(), {t: Counter() for t in teams}
     reach = {t: Counter() for t in teams}
     for s in range(scenarios):
-        drawn = dict(zip(teams, np.array([net[t] for t in teams]) + rng.normal(0, drift_sd, len(teams))))
+        drawn = dict(zip(teams, a + b * np.array([net[t] for t in teams]) + rng.normal(0, drift_sd, len(teams))))
         autos = set(auto_bids(drawn, tempo, conf, league_tempo, sigma, rng).values())
         at_large = [t for t in sorted(teams, key=drawn.get, reverse=True) if t not in autos][: 76 - len(autos)]
         games, seed_of = layout_2027([(t, drawn[t], t in autos) for t in [*autos, *at_large]])

@@ -85,3 +85,17 @@ def test_home_court_does_not_absorb_opening_week_buy_games():
                      "home_pts": 90.0, "away_pts": 60.0})
     r = fit_ratings(pd.DataFrame(rows), date(2026, 11, 4), None)
     assert abs(r.hca - 3.0) < 1.5
+
+
+def test_margin_cap_limits_a_blowout_and_keeps_the_total():
+    g = GAMES.copy()
+    i = g.index[(g.home == "T0") & (g.away == "T1")][0]
+    g.loc[i, ["home_pts", "away_pts"]] = [g.loc[i, "poss"] * 1.6, g.loc[i, "poss"] * 0.6]  # +100 per 100 poss
+    plain = fit_ratings(g, ASOF, None, Params())
+    capped = fit_ratings(g, ASOF, None, Params(margin_cap=60.0))  # only the planted game exceeds 60
+    gap = lambda r: (r.off["T0"] - r.dfn["T0"]) - (r.off["T1"] - r.dfn["T1"])  # noqa: E731
+    assert gap(capped) < gap(plain) - 0.3
+    assert capped.league_eff == pytest.approx(plain.league_eff)
+    same = fit_ratings(GAMES, ASOF, None, Params(margin_cap=1000.0))
+    base = fit_ratings(GAMES, ASOF, None, Params())
+    assert same.off == pytest.approx(base.off)
