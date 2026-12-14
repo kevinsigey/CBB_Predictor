@@ -45,10 +45,22 @@ def _from_api(year: int, field: dict[str, int]) -> dict[str, list[float]]:
         body = requests.get(API.format(y=year), params={"scoringPeriodId": r}, timeout=60).json()
         for prop in body["propositions"]:
             for o in prop["possibleOutcomes"]:
-                espn = next(m["value"] for m in o["mappings"] if m["type"] == "COMPETITOR_ID")
-                name = teams.by_espn(espn)["torvik_name"]
+                espn = next((m["value"] for m in o["mappings"] if m["type"] == "COMPETITOR_ID"), None)
+                try:
+                    name = teams.by_espn(espn)["torvik_name"]
+                except KeyError:  # a placeholder (an undecided opening game) or a team we lack: completeness check catches it
+                    continue
                 if name in out:
                     out[name][r - 1] = float(o["choiceCounters"][0]["percentage"])
+    return out
+
+
+def live_shares(year: int, field: dict[str, int]) -> dict[str, list[float]]:
+    """The current public shares for the live tournament: fetched fresh each time, never cached (picks move until lock)."""
+    out = _from_api(year, field)
+    bad = [t for t in field if not any(out.get(t, []))]
+    if bad:
+        raise ValueError(f"{year}: no public picks yet for {len(bad)} teams, e.g. {bad[:3]}")
     return out
 
 

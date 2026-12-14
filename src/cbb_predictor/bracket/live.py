@@ -73,3 +73,59 @@ def bracket_probs(field: list[dict], semis: list[list[str]], *, net: dict, tempo
                     **{k: round(reach.get(r, 0.0), 4) for r, k in enumerate(ROUND_KEYS, start=1)},
                     "p_title": round(sim[t["team"]]["champion"], 4)})
     return sorted(out, key=lambda r: -r["p_title"])
+
+
+def opening_pairs(field: list[dict]) -> list[frozenset]:
+    """The opening-round games: every pair of teams sharing a region and seed."""
+    lines: dict[tuple, list[str]] = defaultdict(list)
+    for t in field:
+        lines[(t["region"], int(t["seed"]))].append(t["team"])
+    return [frozenset(ts) for ts in lines.values() if len(ts) == 2]
+
+
+def order64(field: list[dict], semis: list[list[str]], winners: dict[frozenset, str]) -> list[str] | None:
+    """The 64 teams in the pool optimiser's order (bracket/pool.py: game j of the round of 64 is teams 2j and 2j+1),
+    or None while an opening-round game is undecided. Regions run in semifinal order, so adjacent blocks meet."""
+    slot: dict[tuple, str] = {}
+    for t in field:
+        key = (t["region"], int(t["seed"]))
+        pair = next((p for p in opening_pairs(field) if t["team"] in p), None)
+        if pair is None:
+            slot[key] = t["team"]
+        elif pair in winners:
+            slot[key] = winners[pair]
+        else:
+            return None
+    return [slot[(r, s)] for pair in semis for r in pair for s in REGION_ORDER]
+
+
+def pool_picks(order: list[str], *, net: dict, tempo: dict, league_tempo: float, sigma: float,
+               public: dict[str, list[float]], sizes: list[int] = (10, 50, 1000), n: int = 4000, m: int = 2000,
+               seed: int = 20270314) -> dict[str, dict]:
+    """{pool size: the optimised bracket}, as docs/preregistration-pool-optimiser.md backtested it (same N, M, start).
+
+    `public[t][r]` is ESPN's share of entries picking t to win its round-r game. Picks are team names, game order of
+    bracket/pool.py (0-31 round of 64 ... 62 final). P(win) is under the model's own outcomes.
+    """
+    import numpy as np
+
+    from cbb_predictor.bracket.field import _p
+    from cbb_predictor.bracket.pool import START, Pool, chalk, optimise, sample_public, simulate
+
+    p = np.array([[0.5 if a == b else _p(net, tempo, league_tempo, sigma, a, b) for b in order] for a in order])
+    rng = np.random.default_rng(seed)
+    outcomes = simulate(p, n, rng)
+    opp = sample_public(np.array([public[t] for t in order]), m, rng)
+    win = np.zeros((64, 6))
+    for r in range(6):
+        win[:, r] = np.bincount(outcomes[:, START[r]:START[r + 1]].ravel(), minlength=64) / n
+    c = chalk(win)
+    out = {}
+    for k in sizes:
+        pool = Pool(outcomes, opp, k)
+        best, val = optimise(pool, c)
+        out[str(k)] = {"picks": [order[i] for i in best], "champion": order[best[62]],
+                       "final_four": [order[i] for i in best[56:60]], "p_win": round(val, 4),
+                       "chalk_champion": order[c[62]], "p_win_chalk": round(pool.p_win(c), 4),
+                       "changes_vs_chalk": int((best != c).sum())}
+    return out
