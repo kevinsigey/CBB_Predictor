@@ -55,7 +55,7 @@ def kalshi_home_probs(rows: list[dict]) -> dict[tuple[str, str], tuple[float, st
     for t, r in latest.items():
         if r.get("yes_bid") is None or r.get("yes_ask") is None:
             continue  # no two-sided quote, no mid
-        espn = teams.by_kalshi(t.rsplit("-", 1)[1])
+        espn = teams.by_kalshi(t.split("-", 2)[2])  # KXMARMAD-27-<code>; a code may hold a hyphen (L-IL)
         if espn is None:
             continue
         d = datetime.strptime(r["event_ticker"].split("-")[1][:7], "%y%b%d").date().isoformat()
@@ -94,7 +94,7 @@ def kalshi_title_mids(rows: list[dict]) -> dict[str, tuple[float, str]]:
                 latest[r["ticker"]] = r
     out = {}
     for t, r in latest.items():
-        espn = teams.by_kalshi(t.rsplit("-", 1)[1])
+        espn = teams.by_kalshi(t.split("-", 2)[2])  # KXMARMAD-27-<code>; a code may hold a hyphen (L-IL)
         if espn and r.get("yes_bid") is not None and r.get("yes_ask") is not None:
             out[espn] = ((r["yes_bid"] + r["yes_ask"]) / 2, t)
     return out
@@ -254,6 +254,8 @@ def main() -> int:
     if lines:  # a D-I code missing from data/teams.json loses its Kalshi price; say so in the job log
         codes = {json.loads(x)["ticker"].rsplit("-", 1)[1] for x in gzip.open(lines[-1])
                  if json.loads(x)["series"] == "KXNCAAMBGAME"}
+        codes |= {json.loads(x)["ticker"].split("-", 2)[2] for x in gzip.open(lines[-1])  # title futures, new teams in March
+                  if json.loads(x)["series"] == "KXMARMAD"}
         if unmapped := sorted(teams.unmapped_kalshi_codes(codes)):
             print("unmapped Kalshi codes (add to data/teams.json):", ", ".join(unmapped))
     tourney = None
