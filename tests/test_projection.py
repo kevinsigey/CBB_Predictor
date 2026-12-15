@@ -64,5 +64,5 @@ def test_seeds_do_not_depend_on_hash_order_when_ratings_tie():
             "net={f'T{i}': float(i // 6) for i in range(186)}; conf={f'T{i}': f'C{i % 31}' for i in range(186)};"
             "print([(t['team'], t['seed'], t['region']) for t in p(net, {}, conf, league_tempo=68.0, sigma=11.0, sims=10)['teams']])")
     run = lambda seed: subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True,
-                                      env={**os.environ, "PYTHONHASHSEED": seed, "PYTHONPATH": src}).stdout
+                                      env={**os.environ, "PYTHONHASHSEED": seed, "PYTHONPATH": os.pathsep.join(filter(None, (src, os.environ.get("PYTHONPATH"))))}).stdout
     assert run("1") == run("2") == run("3")
