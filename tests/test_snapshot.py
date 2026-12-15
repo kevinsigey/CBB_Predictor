@@ -171,3 +171,10 @@ def test_pool_waits_runs_and_freezes(monkeypatch, tmp_path):
     (tmp_path / "pool.json").unlink()
     none = snapshot.pool_block({**inp, "played": opening})
     assert none["status"] == "no_public_picks" and "incomplete" in none["detail"]
+
+
+def test_kalshi_title_codes_with_a_hyphen_map_to_their_team():
+    # Kalshi's futures code for Loyola Chicago is "L-IL" (its game code is LCHI); "IL" alone is no team
+    rows = [{"stat": "champion", "status": "active", "event_ticker": "KXMARMAD-27", "ticker": "KXMARMAD-27-L-IL",
+             "snapshot_ts": "1", "yes_bid": 0.0, "yes_ask": 0.002}]
+    assert snapshot.kalshi_title_mids(rows) == {"2350": (pytest.approx(0.001), "KXMARMAD-27-L-IL")}
