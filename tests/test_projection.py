@@ -53,3 +53,13 @@ def test_round_odds_are_consistent(out):
     assert sum(t["p_f4"] for t in teams) == pytest.approx(4.0)
     for t in teams:
         assert t["p_r32"] >= t["p_s16"] >= t["p_e8"] >= t["p_f4"] >= t["p_final"] >= t["p_title"]
+
+
+def test_seeds_do_not_depend_on_hash_order_when_ratings_tie():
+    import os, subprocess, sys
+    code = ("from cbb_predictor.bracket.projection import projected_bracket as p;"
+            "net={f'T{i}': float(i // 6) for i in range(186)}; conf={f'T{i}': f'C{i % 31}' for i in range(186)};"
+            "print([(t['team'], t['seed'], t['region']) for t in p(net, {}, conf, league_tempo=68.0, sigma=11.0, sims=10)['teams']])")
+    run = lambda seed: subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True,
+                                      env={**os.environ, "PYTHONHASHSEED": seed}).stdout
+    assert run("1") == run("2") == run("3")
