@@ -21,8 +21,8 @@ def projected_bracket(net: dict, tempo: dict, conf: dict, *, league_tempo: float
     best: dict[str, str] = {}
     for t in sorted(teams, key=net.get, reverse=True):
         best.setdefault(conf[t], t)
-    autos = set(best.values())
-    at_large = [t for t in sorted(teams, key=net.get, reverse=True) if t not in autos][: 76 - len(autos)]
+    autos = list(best.values())  # a list, not a set: on rating ties, seeding follows this order
+    at_large = [t for t in sorted(teams, key=net.get, reverse=True) if t not in best.values()][: 76 - len(autos)]
     games, seed_of = layout_2027([(t, net[t], t in autos) for t in [*autos, *at_large]])
 
     def p(a: str, b: str) -> float:
