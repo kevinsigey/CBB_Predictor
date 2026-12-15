@@ -178,3 +178,18 @@ def test_kalshi_title_codes_with_a_hyphen_map_to_their_team():
     rows = [{"stat": "champion", "status": "active", "event_ticker": "KXMARMAD-27", "ticker": "KXMARMAD-27-L-IL",
              "snapshot_ts": "1", "yes_bid": 0.0, "yes_ask": 0.002}]
     assert snapshot.kalshi_title_mids(rows) == {"2350": (pytest.approx(0.001), "KXMARMAD-27-L-IL")}
+
+
+def test_tournament_block_projects_a_bracket_until_the_real_one_is_announced(monkeypatch):
+    import json as _json
+    from pathlib import Path
+    monkeypatch.setattr(snapshot, "_espn", lambda name: None)
+    ann = _json.loads((Path(__file__).parent / "fixtures" / "field_2026.json").read_text())
+    net = {t["team"]: 20.0 - t["seed"] for t in ann["field"]} | {f"F{i:03d}": -10.0 - i / 10 for i in range(250)}
+    conf = {t: f"C{i % 30}" for i, t in enumerate(net)}
+    gate = {"passed": True, "years": 15, "model_logloss": 0.39, "seed_logloss": 0.41}
+    kw = dict(gate=gate, net=net, tempo={}, league_tempo=68.0, sigma=11.3, conf=conf, drift_table={7: 1.0},
+              today=date(2027, 3, 1), kalshi_title={}, generated_at="x", scenarios=2, sims=20)
+    p = snapshot.tournament_block(**kw)["projected"]
+    assert len(p["teams"]) == 76 and len(p["games"]) == 75 and p["regions"] == ["East", "West", "South", "Midwest"]
+    assert snapshot.tournament_block(**kw, announced=ann)["projected"] is None

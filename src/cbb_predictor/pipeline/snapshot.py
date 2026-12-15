@@ -17,6 +17,7 @@ import pandas as pd
 
 from cbb_predictor.bracket.live import opening_pairs, order64, pool_picks
 from cbb_predictor.bracket.outlook import drift_for, outlook
+from cbb_predictor.bracket.projection import projected_bracket
 from cbb_predictor.config import DATA
 from cbb_predictor.data import teams
 from cbb_predictor.data.picks import live_shares
@@ -121,7 +122,10 @@ def tournament_block(gate: dict, **inp) -> dict | None:
     return {"as_of": inp["generated_at"], "selection_sunday": SELECTION_SUNDAY.isoformat(), "days_to_selection": days,
             "scenarios": inp["scenarios"], "sims_per_scenario": inp["sims"], "drift_sd": round(sd, 2),
             "backtest": {k: gate[k] for k in ("years", "model_logloss", "seed_logloss")}, "teams": out,
-            "bracket": announced_bracket(inp)}
+            "bracket": announced_bracket(inp),
+            # "if the season ended today" (bracket/projection.py); the real bracket replaces it on Selection Sunday
+            "projected": None if inp.get("announced") else projected_bracket(
+                inp["net"], inp["tempo"], inp["conf"], league_tempo=inp["league_tempo"], sigma=inp["sigma"])}
 
 
 def announced_bracket(inp: dict) -> dict | None:
